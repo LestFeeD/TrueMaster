@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Поставки</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/module.css">
+  <link rel="stylesheet" href="css/state.css">
+</head>
+
+<body>
+  <header class="header">
+    <div class="header__logo">
+      <span class="logo-true">True</span><span class="logo-master">Master</span>
+    </div>
+    <div class="header__user"></div>
+  </header>
+
+  <aside class="sidebar">
+    <nav class="menu">
+      <ul class="menu__list">
+        <li class="menu__item">Заявки</li>
+        <li class="menu__item">Задачи</li>
+        <li class="menu__item  menu__item--active">Поставки</li>
+        <li class="menu__item">Платежи</li>
+        <li class="menu__item">Статистика</li>
+        <li class="menu__item">Пользователи</li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main class="content">
+
+    <section class="supplies">
+
+      <!-- Фильтры -->
+      <div class="supplies__filters">
+
+        <div class="filters__row">
+
+          <!-- Номер поставки -->
+          <div class="filter">
+            <label class="filter__label">№ поставки</label>
+            <input class="filter__input" type="text" placeholder="Введите номер">
+          </div>
+
+          <!-- Статус -->
+          <div class="filter filter--dropdown">
+            <label class="filter__label">Статус</label>
+            <div class="dropdown">
+              <div class="dropdown__trigger">Выберите статус</div>
+              <div class="dropdown__menu">
+                <label class="dropdown__item"><input type="checkbox"> В пути</label>
+                <label class="dropdown__item"><input type="checkbox"> Получена</label>
+                <label class="dropdown__item"><input type="checkbox"> Отменена</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Поставщик -->
+          <div class="filter filter--dropdown">
+            <label class="filter__label">Поставщик</label>
+            <div class="dropdown">
+              <div class="dropdown__trigger">Выберите поставщика</div>
+              <div class="dropdown__menu">
+                <input class="dropdown__search" type="text" placeholder="Поиск поставщика">
+                <label class="dropdown__item"><input type="checkbox"> ООО “Поставка”</label>
+                <label class="dropdown__item"><input type="checkbox"> ИП Иванов</label>
+                <label class="dropdown__item"><input type="checkbox"> ООО “Техника”</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Дата -->
+          <div class="filter">
+            <label class="filter__label">Дата</label>
+            <input type="date" class="filter__input">
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Кнопка новой поставки -->
+      <div class="supplies__toolbar">
+        <button class="btn btn--primary">+ Новая поставка</button>
+      </div>
+
+      <!-- Таблица поставок -->
+      <div class="supplies__table">
+        <table class="table">
+
+          <thead class="table__head">
+            <tr>
+              <th></th> <!-- для кнопки действий -->
+              <th>№</th>
+              <th>Статус</th>
+              <th>Дата</th>
+              <th>Поставщик</th>
+              <th>Комментарий</th>
+              <th>Сумма</th>
+            </tr>
+          </thead>
+
+          <tbody class="table__body">
+
+            <tr class="table__row">
+              <td class="table__actions">
+                <div class="actions">
+                  <div class="actions__trigger">☰</div>
+                  <div class="actions__menu">
+                    <div class="actions__item">Редактировать</div>
+                    <div class="actions__item">История изменений</div>
+                    <div class="actions__item">Информация</div>
+                  </div>
+                </div>
+              </td>
+              <td>3001</td>
+              <td><span class="status status--work">В пути</span></td>
+              <td>05.03.2026</td>
+              <td>ООО “Поставка”</td>
+              <td>Доставка ноутбуков</td>
+              <td>150 000 ₽</td>
+            </tr>
+
+            <tr class="table__row">
+              <td class="table__actions">
+                <div class="actions">
+                  <div class="actions__trigger">☰</div>
+                  <div class="actions__menu">
+                    <div class="actions__item">Редактировать</div>
+                    <div class="actions__item">История изменений</div>
+                    <div class="actions__item">Информация</div>
+                  </div>
+                </div>
+              </td>
+              <td>3002</td>
+              <td><span class="status status--done">Получена</span></td>
+              <td>04.03.2026</td>
+              <td>ИП Иванов</td>
+              <td>Проверка комплектующих</td>
+              <td>85 000 ₽</td>
+            </tr>
+
+          </tbody>
+
+        </table>
+      </div>
+
+    </section>
+
+  </main>
+</body>
+
+</html>

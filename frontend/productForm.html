@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Проудкт</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/module.css">
+    <link rel="stylesheet" href="css/state.css">
+    <link rel="stylesheet" href="css/moduleForm/formProduct.css">
+
+</head>
+
+<body class="crm">
+
+    <div style="padding: 20px;">
+        <button class="btn btn--primary" onclick="openOrderModal()">Открыть модальное окно продукта</button>
+    </div>
+    <!-- Модальное окно Добавление продукта -->
+    <div class="modal-product" id="create-order">
+        <div class="modal__overlay" onclick="closeOrderModal(event)"></div>
+
+        <div class="modal__content">
+            <div class="modal__header">
+                <h2 class="modal__title">Товар</h2>
+                <button class="modal__close" onclick="closeOrderModal(event)">✕</button>
+            </div>
+
+            <div class="modal__body">
+
+                <!-- Вкладки -->
+                <div class="modal-tabs">
+                    <div class="modal-tabs__nav">
+                        <button class="modal-tabs__tab modal-tabs__tab--active">Основное</button>
+                        <button class="modal-tabs__tab" data-tab="order-images">Изображение</button>
+                    </div>
+
+                    <div class="modal-tabs__content">
+                        <!-- Вкладка Основное -->
+                        <div class="modal-tab tab-content tab-content--active" id="order-main">
+                            <div class="form-section">
+                                <label class="filter__label">Наименование</label>
+                                <input class="filter__input" placeholder="Введите наименование">
+                            </div>
+
+                            <div class="form-section">
+                                <label class="filter__label">Единица измерения</label>
+                                <div class="combobox">
+                                    <input class="filter__input combobox__input" placeholder="Выберите единицу">
+                                    <div class="combobox__list">
+                                        <div class="combobox__item">Штука</div>
+                                        <div class="combobox__item">Упаковка</div>
+                                        <div class="combobox__item">Работа</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-section">
+                                <label class="filter__label">Розничная цена</label>
+                                <input class="filter__input" type="number" placeholder="0.00">
+                            </div>
+
+                            <div class="form-section">
+                                <label class="filter__label">Закупочная цена</label>
+                                <input class="filter__input" type="number" placeholder="0.00">
+                            </div>
+
+                            <div class="form-section">
+                                <label class="filter__label">Описание товара</label>
+                                <textarea class="filter__input" rows="3"></textarea>
+                            </div>
+
+                            <div class="form-actions">
+                                <button class="btn btn--primary">Сохранить</button>
+                                <button class="btn" onclick="closeOrderModal(event)">Отмена</button>
+                            </div>
+                        </div>
+
+                        <!-- Вкладка Изображение -->
+                        <div class="modal-tab tab-content" id="order-images">
+                            <div class="form-section">
+                                <label class="filter__label">Загрузить изображение</label>
+                                <input type="file" class="filter__input" id="order-image-upload" multiple>
+                            </div>
+
+                            <div class="image-list" id="order-image-list"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const modal = document.getElementById("create-order");
+
+            // вкладки
+            const tabs = modal.querySelectorAll(".modal-tabs__tab");
+            const contents = modal.querySelectorAll(".modal-tab");
+
+            tabs.forEach((tab, index) => {
+                tab.addEventListener("click", () => {
+                    tabs.forEach(t => t.classList.remove("modal-tabs__tab--active"));
+                    contents.forEach(c => c.classList.remove("tab-content--active"));
+
+                    tab.classList.add("modal-tabs__tab--active");
+                    contents[index].classList.add("tab-content--active");
+                });
+            });
+
+            // работа с изображениями
+            const imageUpload = document.getElementById("order-image-upload");
+            const imageList = document.getElementById("order-image-list");
+
+            imageUpload.addEventListener("change", function () {
+                Array.from(this.files).forEach(file => {
+                    const reader = new FileReader();
+                    reader.onload = function (e) {
+                        const div = document.createElement("div");
+                        div.className = "image-item";
+                        div.innerHTML = `
+                    <img src="${e.target.result}" alt="${file.name}">
+                    <button class="delete-image">✕</button>
+                `;
+                        div.querySelector(".delete-image").addEventListener("click", () => div.remove());
+                        imageList.appendChild(div);
+                    }
+                    reader.readAsDataURL(file);
+                });
+                this.value = ""; // очистка input
+            });
+        });
+
+        // открыть/закрыть
+        function openOrderModal() { document.getElementById("create-order").classList.add("active"); }
+        function closeOrderModal(e) { e.stopPropagation(); document.getElementById("create-order").classList.remove("active"); }
+
+    </script>
+</body>
+
+</html>

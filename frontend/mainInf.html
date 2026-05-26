@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tasks html</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/module.css">
+  <link rel="stylesheet" href="css/state.css">
+</head>
+
+<body>
+  <header class="header">
+    <div class="header__logo">
+      <span class="logo-true">True</span><span class="logo-master">Master</span>
+    </div>
+    <div class="header__user"></div>
+  </header>
+
+  <aside class="sidebar">
+    <nav class="menu">
+      <ul class="menu__list">
+        <li class="menu__item"><a href="main.html">Заявки</a></li>
+        <li class="menu__item"><a href="task.html">Задачи</a></li>
+        <li class="menu__item"><a href="supplies.html">Поставки</a></li>
+        <li class="menu__item"><a href="payment.html">Платежи</a></li>
+        <li class="menu__item"><a href="mainInf.html">Статистика</a></li>
+        <li class="menu__item"><a href="user.html">Пользователи</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <div class="content">
+
+    <section class="dashboard">
+
+      <h2>Мониторинг системы</h2>
+
+      <div class="dashboard__stats">
+
+        <div class="stat">
+          <div class="stat__icon">💰</div>
+          <div class="stat__value">₽24,500</div>
+          <div class="stat__label">Оплаченно сегодня</div>
+          <div class="stat__change stat__change--up">+12% от вчерашнего</div>
+        </div>
+
+        <div class="stat">
+          <div class="stat__icon">📦</div>
+          <div class="stat__value">320</div>
+          <div class="stat__label">Заявок сегодня</div>
+          <div class="stat__change stat__change--up">+8% от вчерашнего</div>
+        </div>
+
+        <div class="stat">
+          <div class="stat__icon">🛒</div>
+          <div class="stat__value">540</div>
+          <div class="stat__label">Проданные товары</div>
+          <div class="stat__change stat__change--down">-2% от вчерашнего</div>
+        </div>
+
+        <div class="stat">
+          <div class="stat__icon">👤</div>
+          <div class="stat__value">3</div>
+          <div class="stat__label">Новый работник</div>
+          <div class="stat__change stat__change--up">+1 от вчерашнего</div>
+        </div>
+
+      </div>
+
+
+      <div class="dashboard__row row-top">
+
+        <div class="card card--dark dashboard__sales">
+
+          <h3>Топ продаж товаров</h3>
+
+          <table class="table">
+
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Товары</th>
+                <th>Популярность</th>
+                <th>Продажи %</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td>1</td>
+                <td>CRM License</td>
+                <td>
+                  <div class="progress">
+                    <div class="progress__bar" style="width:80%"></div>
+                  </div>
+                </td>
+                <td>80%</td>
+              </tr>
+
+              <tr>
+                <td>2</td>
+                <td>Subscription</td>
+                <td>
+                  <div class="progress">
+                    <div class="progress__bar" style="width:65%"></div>
+                  </div>
+                </td>
+                <td>65%</td>
+              </tr>
+
+              <tr>
+                <td>3</td>
+                <td>Support Plan</td>
+                <td>
+                  <div class="progress">
+                    <div class="progress__bar" style="width:50%"></div>
+                  </div>
+                </td>
+                <td>50%</td>
+              </tr>
+
+              <tr>
+                <td>4</td>
+                <td>Analytics</td>
+                <td>
+                  <div class="progress">
+                    <div class="progress__bar" style="width:30%"></div>
+                  </div>
+                </td>
+                <td>30%</td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+
+        <div class="card card--dark dashboard__employees">
+          <h3>Рабочая эффективность</h3>
+
+          <!-- График -->
+          <div class="employees-chart-container">
+
+
+            <!-- SVG графика -->
+            <svg viewBox="0 0 400 120" class="employees-chart-svg">
+
+              <defs>
+                <!-- Маска для плавного исчезания -->
+                <mask id="fade-mask">
+                  <rect x="0" y="0" width="400" height="120" fill="url(#mask-grad)" />
+                </mask>
+
+                <!-- Градиент для маски -->
+                <linearGradient id="mask-grad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="white" />
+                  <stop offset="90%" stop-color="white" />
+                  <stop offset="100%" stop-color="black" />
+                </linearGradient>
+
+                <!-- Градиенты самих графиков -->
+                <linearGradient id="grad-prev" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="rgba(169,223,216,1)" />
+                  <stop offset="100%" stop-color="rgba(169,223,216,0)" />
+                </linearGradient>
+                <linearGradient id="grad-current" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="rgba(242,200,237,1)" />
+                  <stop offset="100%" stop-color="rgba(242,200,237,0)" />
+                </linearGradient>
+              </defs>
+
+              <!-- Прошлый месяц -->
+              <path class="employees-area employees-area--prev"
+                d="M0,100 L100,80 L200,90 L300,70 L400,60 L400,120 L0,120 Z" fill="url(#grad-prev)"
+                mask="url(#fade-mask)" />
+
+              <!-- Текущий месяц -->
+              <path class="employees-area employees-area--current"
+                d="M0,100 L100,70 L200,80 L300,50 L400,40 L400,120 L0,120 Z" fill="url(#grad-current)"
+                mask="url(#fade-mask)" />
+
+              <!-- Точки по неделям -->
+              <circle class="employees-point prev" cx="100" cy="80" r="3" />
+              <circle class="employees-point prev" cx="200" cy="90" r="3" />
+              <circle class="employees-point prev" cx="300" cy="70" r="3" />
+              <circle class="employees-point prev" cx="400" cy="60" r="3" />
+
+              <circle class="employees-point current" cx="100" cy="70" r="3" />
+              <circle class="employees-point current" cx="200" cy="80" r="3" />
+              <circle class="employees-point current" cx="300" cy="50" r="3" />
+              <circle class="employees-point current" cx="400" cy="40" r="3" />
+
+            </svg>
+
+
+
+          </div>
+
+          <div class="employees-stats">
+            <div class="employees-stat-line"></div>
+
+            <!-- Прошлый месяц -->
+            <div class="employees-stat">
+              <div class="employees-stat__circle employees-stat__circle--prev"></div>
+              <div class="employees-stat__content">
+                <div class="employees-stat__label">Прошлый месяц</div>
+                <div class="employees-stat__value">$24,500</div>
+              </div>
+            </div>
+
+            <!-- Текущий месяц -->
+            <div class="employees-stat">
+              <div class="employees-stat__circle employees-stat__circle--current"></div>
+              <div class="employees-stat__content">
+                <div class="employees-stat__label">Текущий месяц</div>
+                <div class="employees-stat__value">$28,000</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+
+
+
+      <div class="dashboard__row row-bottom">
+
+        <div class="card card--dark dashboard__profit">
+
+          <h3>Заработок компании</h3>
+
+          <div class="gauge">
+
+            <div class="profit__value">$124,000</div>
+            <div class="profit__change profit__change--up">
+              +14% от прошлого месяца
+            </div>
+            <svg viewBox="0 0 200 120" class="gauge__svg">
+
+              <path class="gauge__bg" d="M20 100 A80 80 0 0 1 180 100" />
+
+              <path class="gauge__progress" d="M20 100 A80 80 0 0 1 180 100" />
+
+            </svg>
+
+            <div class="gauge__percent">72%</div>
+
+
+          </div>
+
+        </div>
+
+
+        <div class="card card--dark dashboard__visits">
+          <h3>Посещения</h3>
+
+          <div class="visits-chart-container">
+            <!-- цифры слева -->
+            <div class="visits-y-axis">
+              <span>1000</span>
+              <span>800</span>
+              <span>600</span>
+              <span>400</span>
+              <span>200</span>
+              <span>0</span>
+            </div>
+
+
+            <!-- SVG графика -->
+            <svg viewBox="0 0 480 120" preserveAspectRatio="none" class="visits-chart-svg">
+              <defs>
+                <!-- Градиент для маски: белый = видимо, черный = скрыто -->
+                <linearGradient id="fade-grad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="white" />
+                  <stop offset="80%" stop-color="white" />
+                  <stop offset="100%" stop-color="rgba(255,255,255,0)" />
+                </linearGradient>
+
+                <mask id="fade-mask">
+                  <rect x="0" y="0" width="480" height="120" fill="url(#fade-grad)" />
+                </mask>
+              </defs>
+
+              <!-- График с применённой маской -->
+              <path class="visits-area" d="
+      M0,120
+      L40,100
+      L80,80
+      L120,70
+      L160,60
+      L200,50
+      L240,60
+      L280,40
+      L320,50
+      L360,30
+      L400,40
+      L440,20
+      L480,10
+      L480,120
+      L0,120
+      Z
+     " fill="rgba(169, 223, 216, 0.5)" stroke="rgba(169, 223, 216, 1)" stroke-width="2" mask="url(#fade-mask)" />
+            </svg>
+          </div>
+
+          <!-- месяцы снизу -->
+          <div class="visits-axis">
+            <span>Янв</span>
+            <span>Фев</span>
+            <span>Мар</span>
+            <span>Апр</span>
+            <span>Май</span>
+            <span>Июн</span>
+            <span>Июл</span>
+            <span>Авг</span>
+            <span>Сен</span>
+            <span>Окт</span>
+            <span>Ноя</span>
+            <span>Дек</span>
+          </div>
+        </div>
+
+    </section>
+
+  </div>
+  <div class="theme-toggle" id="themeToggle" title="Переключить тему">🌙</div>
+
+  <div class="fixed-notice">
+    <span>ℹ️</span>
+    Добавление реквизитов контрагента осуществляется с согласия указанного лица/организации.
+    Все данные хранятся в соответствии с законодательством.
+    </span>
+  </div>
+  <script src="js/stats.js" defer></script>
+  <script src="js/theme.js" defer></script>
+
+</body>
+
+</html>

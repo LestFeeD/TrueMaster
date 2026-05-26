@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Поставки</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/module.css">
+    <link rel="stylesheet" href="css/state.css">
+    <link rel="stylesheet" href="css/moduleForm/formOrder.css">
+</head>
+
+<body class="crm">
+    <header class="header">
+        <div class="header__logo">
+            <span class="logo-true">True</span><span class="logo-master">Master</span>
+        </div>
+        <div class="header__user">Привет, Иван</div>
+    </header>
+    <aside class="sidebar">
+        <nav class="menu">
+            <ul class="menu__list">
+                <li class="menu__item">Заявки</li>
+                <li class="menu__item">Задачи</li>
+                <li class="menu__item menu__item--active">Поставки</li>
+                <li class="menu__item">Платежи</li>
+                <li class="menu__item">Статистика</li>
+                <li class="menu__item">Пользователи</li>
+            </ul>
+        </nav>
+    </aside>
+    <main class="content">
+        <h1 class="page-title">Принять поставку</h1>
+        <div class="supply-form"> <!-- ВЕРХ КАРТОЧКИ -->
+            <div class="supply-form__top"> <!-- ЛЕВАЯ ЧАСТЬ (ТОВАР) -->
+                <div class="supply-form__product"> <label class="filter__label">Наименование товара</label>
+                    <div class="supply-product-search">
+                        <div class="combobox"> <input class="filter__input combobox__input" placeholder="Введите товар">
+                        </div> <button class="btn">🔍</button> <button class="btn" disabled>✎</button> <button
+                            class="btn">+</button>
+                    </div>
+                    <div class="supply-product-fields">
+                        <div class="supply-product-field"> <label class="filter__label">Количество</label> <input
+                                class="filter__input"> </div>
+                        <div class="supply-product-field"> <label class="filter__label">Закупочная цена</label> <input
+                                class="filter__input"> </div>
+                    </div>
+                    <div class="supply-product-actions"> <button class="btn btn--primary">Добавить</button> <button
+                            class="btn">Очистить</button> </div> <!-- КАРТОЧКА ТОВАРА (появляется после выбора) -->
+                    <div class="supply-product-card">
+                        <div class="supply-product-info">
+                            <div>
+                                <div class="card-label">На складе</div>
+                                <div class="card-value">35 шт</div>
+                            </div>
+                            <div>
+                                <div class="card-label">Ед. измерения</div>
+                                <div class="card-value">шт</div>
+                            </div>
+                        </div>
+                        <div class="supply-price-info">
+                            <div> <label class="filter__label">Старая цена</label> <input class="filter__input"
+                                    disabled> </div>
+                            <div> <label class="filter__label">Новая цена</label> <input class="filter__input"> </div>
+                        </div>
+                    </div>
+                </div> <!-- ПРАВАЯ ЧАСТЬ (ПОСТАВКА) -->
+                <div class="supply-form__supply">
+                    <div class="supply-row">
+                        <div> <label class="filter__label">Накладная</label> <input class="filter__input"> </div>
+                        <div> <label class="filter__label">Дата документа</label> <input type="date"
+                                class="filter__input"> </div>
+                    </div> <label class="filter__label">Поставщик</label>
+                    <div class="supply-product-search">
+                        <div class="combobox"> <input class="filter__input" placeholder="Введите поставщика"> </div>
+                        <button class="btn">🔍</button> <button class="btn">✎</button> <button class="btn">+</button>
+                    </div>
+                    <div class="supply-row">
+                        <div> <label class="filter__label">Транспортные расходы</label> <input class="filter__input">
+                        </div>
+                    </div>
+                    <div class="supply-payment">
+                        <label>
+                            <input type="checkbox" id="payment-toggle"> Внести оплату
+                        </label>
+
+                        <div class="supply-payment-form" style="display:none;">
+                            <div class="supply-row">
+                                <div>
+                                    <label class="filter__label">Сумма</label>
+                                    <input class="filter__input">
+                                </div>
+                                <div>
+                                    <label class="filter__label">Способ оплаты</label>
+                                    <select class="filter__input">
+                                        <option>Наличные</option>
+                                        <option>Безналичные</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="filter__label">Комментарий</label>
+                                <textarea class="filter__input"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div> <!-- ТАБЛИЦА ТОВАРОВ -->
+            <div class="supply-table">
+                <table class="table">
+                    <thead class="tablehead">
+                        <tr>
+                            <th>Наименование</th>
+                            <th>Кол-во</th>
+                            <th>Ед. изм.</th>
+                            <th>Закуп</th>
+                            <th>Сумма</th>
+                        </tr>
+                    </thead>
+                    <tbody class="tablebody"> </tbody>
+                </table>
+            </div> <!-- ИТОГИ -->
+            <div class="supply-summary">
+                <div> Общее кол-во: <b>0</b> </div>
+                <div> Итого: <b>0 ₽</b> </div>
+            </div> <!-- КНОПКИ -->
+            <div class="supply-buttons"> <button class="btn btn--primary">Сохранить</button> <button
+                    class="btn btn--primary">Сохранить и выйти</button> <button class="btn">Отмена</button> </div>
+        </div>
+        <div class="order-form">
+
+            <div class="modal" id="workModal">
+
+                <div class="modal__overlay"></div>
+
+                <div class="modal__content">
+
+                    <!-- header -->
+                    <div class="modal__header">
+                        <h2 class="modal__title">Добавление товара</h2>
+                        <button class="modal__close">✕</button>
+                    </div>
+
+                    <div class="modal__body">
+
+                        <!-- вкладки -->
+                        <div class="modal-tabs__nav">
+                            <button class="modal-tabs__tab modal-tabs__tab--active">Работа</button>
+                            <button class="modal-tabs__tab">Услуга</button>
+                        </div>
+
+                        <!-- направление -->
+                        <div class="form-section">
+                            <label class="filter__label">Направление</label>
+
+                            <div class="combobox">
+                                <input class="filter__input combobox__input" placeholder="Выберите направление">
+                                <div class="combobox__list">
+                                    <div class="combobox__item">Ремонт</div>
+                                    <div class="combobox__item">Диагностика</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- работа -->
+                        <div class="form-section">
+                            <label class="filter__label">Работа</label>
+
+                            <div style="display:flex; gap:10px;">
+                                <input class="filter__input" placeholder="Введите название">
+
+                                <button class="btn">🔍</button>
+                                <button class="btn">+</button>
+                            </div>
+                        </div>
+
+                        <!-- цена / себестоимость -->
+                        <div class="task-row">
+
+                            <div class="form-section">
+                                <label class="filter__label">Цена</label>
+                                <input class="filter__input" type="number">
+                            </div>
+
+                            <div class="form-section">
+                                <label class="filter__label">Себестоимость</label>
+                                <input class="filter__input" type="number">
+                            </div>
+
+                        </div>
+
+                        <!-- количество -->
+                        <div class="form-section">
+                            <label class="filter__label">Количество</label>
+                            <input class="filter__input" type="number" value="1">
+                        </div>
+
+                        <!-- скидка -->
+                        <div class="task-row">
+
+                            <div class="form-section">
+                                <label class="filter__label">Скидка</label>
+                                <input class="filter__input" type="number">
+                            </div>
+
+                            <div class="form-section">
+                                <label class="filter__label">Тип</label>
+                                <select class="filter__input">
+                                    <option>%</option>
+                                    <option>₽</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <!-- сумма -->
+                        <div class="form-section">
+                            <label class="filter__label">Сумма</label>
+                            <div>0 ₽</div>
+                        </div>
+
+                        <!-- мастер -->
+                        <div class="form-section">
+                            <label class="filter__label">Мастер</label>
+
+                            <div class="combobox">
+                                <input class="filter__input combobox__input" placeholder="Выберите мастера">
+                                <div class="combobox__list">
+                                    <div class="combobox__item">Иван</div>
+                                    <div class="combobox__item">Алексей</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- кнопки -->
+                        <div class="form-actions">
+                            <button class="btn btn--primary">Применить</button>
+                            <button class="btn close-work-modal">Отмена</button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                const paymentToggle = document.getElementById("payment-toggle");
+                const paymentForm = document.querySelector(".supply-payment-form");
+
+                paymentToggle.addEventListener("change", function () {
+                    if (this.checked) {
+                        paymentForm.style.display = "block";
+                    } else {
+                        paymentForm.style.display = "none";
+                    }
+                });
+            });
+
+            const workModal = document.getElementById('workModal');
+            const openWorkBtn = document.getElementById('open-work-modal');
+
+            // открыть
+            openWorkBtn.addEventListener('click', () => {
+                workModal.style.display = 'block';
+            });
+
+            // закрытие по ✕ и Отмена
+            workModal.querySelectorAll('.modal__close, .close-work-modal').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    workModal.style.display = 'none';
+                });
+            });
+
+            // закрытие по overlay
+            workModal.querySelector('.modal__overlay').addEventListener('click', () => {
+                workModal.style.display = 'none';
+            });
+        </script>
+    </main>
+</body>
+
+</html>

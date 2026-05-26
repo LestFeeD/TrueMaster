@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tasks html</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/module.css">
+    <link rel="stylesheet" href="css/state.css">
+    <link rel="stylesheet" href="css/moduleForm/formOrder.css">
+</head>
+
+<body>
+    <button onclick="openTaskModal()" style="margin:20px;">Открыть форму задачи</button>
+    <div class="modal" id="create-task">
+        <div class="modal__overlay" onclick="closeTaskModal()"></div>
+        <div class="modal__content">
+
+            <div class="modal__header">
+                <h2 class="modal__title">Создание задачи</h2>
+                <button class="modal__close">✕</button>
+            </div>
+
+            <div class="modal__body">
+                <div class="form-section">
+                    <label class="filter__label">Наименование задачи</label>
+                    <input class="filter__input" placeholder="Введите название задачи">
+                </div>
+                <!-- первая строка -->
+                <div class="task-row">
+
+                    <div class="form-section">
+                        <label class="filter__label">Статус</label>
+                        <select class="filter__input">
+                            <option>Новая</option>
+                            <option>В работе</option>
+                            <option>Завершена</option>
+                        </select>
+                    </div>
+
+                    <div class="form-section">
+                        <label class="filter__label">Приоритет</label>
+
+                        <div class="combobox">
+                            <input class="filter__input combobox__input" placeholder="Выберите приоритет">
+
+                            <div class="combobox__list">
+                                <div class="combobox__item">Низкий</div>
+                                <div class="combobox__item">Средний</div>
+                                <div class="combobox__item">Высокий</div>
+                                <div class="combobox__item">Срочный</div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="form-section">
+                        <label class="filter__label">Крайний срок</label>
+                        <input type="date" class="filter__input">
+                    </div>
+
+                </div>
+
+                <!-- ответственный -->
+                <div class="form-section">
+                    <label class="filter__label">Ответственный</label>
+
+                    <div class="combobox">
+                        <input class="filter__input combobox__input" placeholder="Выберите сотрудника">
+
+                        <div class="combobox__list">
+                            <div class="combobox__item">Иван Петров</div>
+                            <div class="combobox__item">Алексей Смирнов</div>
+                            <div class="combobox__item">Мария Иванова</div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- блок заказа (показывается только если задача для заказа) -->
+                <div class="task-order-block">
+
+                    <div class="form-section__title">Заказ</div>
+
+                    <div class="task-order-info">
+                        <span class="task-order-number">Заказ №152</span>
+                        <span class="task-order-date">12.03.2026</span>
+                    </div>
+
+                </div>
+
+                <!-- участники -->
+                <div class="form-section">
+
+                    <label class="filter__label">Участники</label>
+
+                    <div class="combobox">
+                        <input class="filter__input combobox__input" placeholder="Добавить сотрудника">
+
+                        <div class="combobox__list">
+                            <div class="combobox__item">Иван Петров</div>
+                            <div class="combobox__item">Алексей Смирнов</div>
+                            <div class="combobox__item">Мария Иванова</div>
+                        </div>
+                    </div>
+
+                    <div class="task-participants-list">
+
+                        <div class="task-participant">
+                            Иван Петров
+                            <button class="remove-participant">✕</button>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- комментарий -->
+                <div class="form-section">
+
+                    <label class="filter__label">Комментарий</label>
+
+                    <textarea class="filter__input" rows="4" placeholder="Введите комментарий"></textarea>
+
+                </div>
+
+                <!-- кнопки -->
+                <div class="form-actions">
+                    <button class="btn btn--primary">Сохранить</button>
+                    <button class="btn">Отмена</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+
+        function openTaskModal() {
+            document.getElementById("create-task").classList.add("active");
+        }
+
+        function closeTaskModal() {
+            document.getElementById("create-task").classList.remove("active");
+        }
+
+        document.querySelector(".modal__close").onclick = closeTaskModal;
+
+    </script>
+</body>
+
+</html>

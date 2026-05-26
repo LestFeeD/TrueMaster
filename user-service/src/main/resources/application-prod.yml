@@ -1,0 +1,80 @@
+server:
+  port: 8081
+
+spring:
+
+
+  application:
+    name: user-service
+  config:
+    activate:
+     on-profile: prod
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 5MB
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/TrueMaster
+    username: postgres
+    password: 1q2q3q4q5q6q
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        use_sql_comments: true
+  kafka:
+    bootstrap-servers: kafka1:9092,kafka2:9092,kafka3:9092
+    consumer:
+      group-id: kafka-demo-group
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      key-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      properties:
+        spring.json.trusted.packages: okli.request-service.*
+        spring.deserializer.key.delegate.class: org.apache.kafka.common.serialization.StringDeserializer
+        spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JsonDeserializer
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      properties:
+        spring.json.add.type.headers: true
+    topics:
+      warehouse-events: имя_топика
+      user-events: имя_топика
+      order-events: имя_топика
+
+  logging:
+    level:
+      com.example.kafka: DEBUG
+      org.apache.kafka: INFO
+      org.springframework.kafka: INFO
+      org.hibernate.orm.jdbc.bind: TRACE
+      org.hibernate.SQL: DEBUG
+      org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+request-service:
+  service:
+    url: http://localhost:8080
+
+minio:
+  url:http://minio:9000
+  access-key: admin
+  secret-key: password
+  buckets:
+    task: task-files
+    counterparty: counterparty-files
+    documents: documents
+
+auth:
+  token:
+    jwtSecret: 367639123SD42264529ASDA576D5XZZX777217A25432A462D
+    lifetime: 3600000
+
+logging:
+  level:
+    org.springframework.security: DEBUG

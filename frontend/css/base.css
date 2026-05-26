@@ -1,0 +1,994 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif !important;
+  background: rgba(23, 24, 33, 1);
+  color: #E5E7EB;
+}
+
+h2 {
+  margin: 0 0 10px 0;
+}
+
+/* ========== СВЕТЛАЯ ТЕМА ========== */
+body.light {
+    background: #f3f4f6;
+    color: #1f2937;
+}
+
+/* Хедер */
+body.light .header {
+    background: #ffffff;
+    border-bottom-color: #e5e7eb;
+}
+body.light .logo-master {
+    color: #111827;
+}
+body.light .header__user {
+    color: #374151;
+}
+
+/* Сайдбар */
+body.light .sidebar {
+    background: #ffffff;
+}
+body.light .menu__item {
+    color: #4b5563;
+}
+body.light .menu__item:hover {
+    background: #f3f4f6;
+}
+body.light .menu__item--active {
+    background: #e0e7ff;
+    color: #1e40af;
+}
+
+/* Основной контент */
+body.light .content {
+    background: #f9fafb;
+}
+
+/* Карточки, таблицы, модалки */
+body.light .card,
+body.light .request-card,
+body.light .stat-card,
+body.light .payments-card,
+body.light .work-material-card,
+body.light .order-card,
+body.light .order-summary-card,
+body.light .tasks-card,
+body.light .history-card,
+body.light .modal__content,
+body.light .modal-order__content,
+body.light .supply-form,
+body.light .login-card {
+    background: #ffffff;
+    border-color: #e5e7eb;
+}
+
+/* Заголовки таблиц */
+body.light .table th {
+    background: #f3f4f6;
+    color: #374151;
+    border-bottom-color: #e5e7eb;
+}
+body.light .table td {
+    background: #ffffff;
+    color: #1f2937;
+    border-bottom-color: #e5e7eb;
+}
+body.light .table tbody tr:nth-child(odd) td {
+    background: #f9fafb;
+}
+body.light .table tbody tr:hover td {
+    background: #e5e7eb;
+}
+
+/* Кнопки */
+body.light .btn {
+    background: #f3f4f6;
+    border-color: #d1d5db;
+    color: #1f2937;
+}
+body.light .btn:hover {
+    background: #e5e7eb;
+}
+body.light .btn--primary {
+    background: #2563eb;
+    color: white;
+    border: none;
+}
+body.light .btn--primary:hover {
+    background: #1d4ed8;
+}
+
+/* Поля ввода */
+body.light .filter__input,
+body.light .filter__select,
+body.light .dropdown__trigger,
+body.light .combobox__input,
+body.light .dropdown__search {
+    background: #ffffff;
+    border-color: #d1d5db;
+    color: #1f2937;
+}
+body.light .filter__input:focus,
+body.light .dropdown__trigger:focus {
+    border-color: #3b82f6;
+    outline: none;
+}
+
+/* Выпадающие меню */
+body.light .dropdown__menu {
+    background: #ffffff;
+    border-color: #d1d5db;
+}
+body.light .dropdown__item:hover {
+    background: #f3f4f6;
+}
+body.light .actions__menu {
+    background: #ffffff;
+    border-color: #d1d5db;
+}
+body.light .actions__item {
+    color: #1f2937;
+}
+body.light .actions__item:hover {
+    background: #f3f4f6;
+}
+
+/* Статусы – можно оставить прежние цвета, но текст сделать контрастным */
+body.light .status--new {
+    background: #d1fae5;
+    color: #065f46;
+}
+body.light .status--work {
+    background: #fef3c7;
+    color: #92400e;
+}
+body.light .status--completed {
+    background: #dbeafe;
+    color: #1e40af;
+}
+body.light .status--cancelled {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* Сноска */
+body.light .fixed-notice {
+    background: rgba(255, 255, 255, 0.9);
+    color: #4b5563;
+    border-top-color: #e5e7eb;
+}
+
+/* Ошибки валидации */
+body.light .error-message {
+    color: #dc2626;
+}
+body.light .filter__input.error-input {
+    border-color: #dc2626;
+}
+
+/* Пагинация */
+body.light .pagination__btn {
+    background: #ffffff;
+    border-color: #d1d5db;
+    color: #1f2937;
+}
+body.light .pagination__btn.active {
+    background: #2563eb;
+    color: white;
+    border-color: #2563eb;
+}
+body.light .pagination__btn:disabled {
+    background: #f3f4f6;
+    color: #9ca3af;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ========== ДОПОЛНИТЕЛЬНЫЕ СТИЛИ ДЛЯ СВЕТЛОЙ ТЕМЫ ========== */
+
+/* Модалка клиента (form-client-modal) */
+body.light .form-client-modal .modal__content {
+    background: #ffffff;
+    border-color: #e5e7eb;
+}
+body.light .form-client-modal .modal__header {
+    background: #f9fafb;
+    border-bottom-color: #e5e7eb;
+}
+body.light .form-client-modal .modal__title {
+    color: #1f2937;
+}
+body.light .form-client-modal .modal-tabs__nav {
+    border-bottom-color: #e5e7eb;
+}
+body.light .form-client-modal .modal-tabs__tab {
+    color: #4b5563;
+}
+body.light .form-client-modal .modal-tabs__tab--active {
+    color: #2563eb;
+    border-bottom-color: #2563eb;
+}
+body.light .form-client-modal .filter__input,
+body.light .form-client-modal .combobox__input {
+    background: #ffffff;
+    border-color: #d1d5db;
+    color: #1f2937;
+}
+body.light .form-client-modal .combobox__list {
+    background: #ffffff;
+    border-color: #d1d5db;
+}
+body.light .form-client-modal .combobox__item:hover {
+    background: #f3f4f6;
+}
+body.light .form-client-modal .work-material-card {
+    background: #ffffff;
+    border-color: #e5e7eb;
+}
+body.light .form-client-modal .btn {
+    background: #f3f4f6;
+    color: #1f2937;
+}
+body.light .form-client-modal .btn--primary {
+    background: #2563eb;
+    color: white;
+}
+body.light .form-client-modal .file-item {
+    background: #f9fafb;
+    border-color: #e5e7eb;
+}
+body.light .form-client-modal .file-name {
+    color: #1f2937;
+}
+
+/* Модалка заказа (order-form) */
+body.light .order-form .modal__content,
+body.light .order-form .modal-order__content {
+    background: #ffffff;
+    border-color: #e5e7eb;
+}
+body.light .order-form .modal__header {
+    background: #f9fafb;
+    border-bottom-color: #e5e7eb;
+}
+body.light .order-form .modal__title {
+    color: #1f2937;
+}
+body.light .order-form .modal-tabs__nav {
+    border-bottom-color: #e5e7eb;
+}
+body.light .order-form .modal-tabs__tab {
+    color: #4b5563;
+}
+body.light .order-form .modal-tabs__tab--active {
+    color: #2563eb;
+    border-bottom-color: #2563eb;
+}
+body.light .order-form .work-material-card,
+body.light .order-form .order-card,
+body.light .order-form .order-summary-card {
+    background: #ffffff;
+    border-color: #e5e7eb;
+}
+body.light .order-form .order-card__row {
+    border-bottom-color: #e5e7eb;
+}
+body.light .order-form .order-card__text {
+    background: #f9fafb;
+    color: #1f2937;
+}
+body.light .order-form .filter__input,
+body.light .order-form .dropdown__trigger {
+    background: #ffffff;
+    border-color: #d1d5db;
+    color: #1f2937;
+}
+body.light .order-form .dropdown__menu {
+    background: #ffffff;
+    border-color: #d1d5db;
+}
+body.light .order-form .dropdown__item:hover {
+    background: #f3f4f6;
+}
+
+/* Модалка продукта (modal-product) */
+body.light .modal-product .modal__content {
+    background: #ffffff;
+    border-color: #e5e7eb;
+}
+body.light .modal-product .modal__header {
+    background: #f9fafb;
+    border-bottom-color: #e5e7eb;
+}
+body.light .modal-product .modal__title {
+    color: #1f2937;
+}
+body.light .modal-product .modal-tabs__nav {
+    border-bottom-color: #e5e7eb;
+}
+body.light .modal-product .modal-tabs__tab {
+    color: #4b5563;
+}
+body.light .modal-product .modal-tabs__tab--active {
+    color: #2563eb;
+    border-bottom-color: #2563eb;
+}
+body.light .modal-product .filter__input {
+    background: #ffffff;
+    border-color: #d1d5db;
+    color: #1f2937;
+}
+body.light .modal-product .combobox__list {
+    background: #ffffff;
+    border-color: #d1d5db;
+}
+body.light .modal-product .combobox__item:hover {
+    background: #f3f4f6;
+}
+body.light .modal-product .image-item {
+    border-color: #e5e7eb;
+}
+
+/* Модалка задачи (task modal) */
+body.light .modal {
+    background: rgba(0,0,0,0.4);
+}
+body.light .modal__content {
+    background: #ffffff;
+    border-color: #e5e7eb;
+}
+body.light .modal__header {
+    background: #f9fafb;
+    border-bottom-color: #e5e7eb;
+}
+body.light .modal__title {
+    color: #1f2937;
+}
+body.light .modal .filter__input,
+body.light .modal .dropdown__trigger {
+    background: #ffffff;
+    border-color: #d1d5db;
+    color: #1f2937;
+}
+body.light .modal .dropdown__menu {
+    background: #ffffff;
+    border-color: #d1d5db;
+}
+body.light .modal .dropdown__item:hover {
+    background: #f3f4f6;
+}
+body.light .modal .task-order-block {
+    background: #f9fafb;
+    border-color: #e5e7eb;
+}
+body.light .modal .task-participant {
+    background: #ffffff;
+    border-color: #e5e7eb;
+}
+
+/* Модалка пользователя (user-modal) */
+body.light .user-modal .modal__content {
+    background: #ffffff;
+    border-color: #e5e7eb;
+}
+body.light .user-modal .modal__header {
+    background: #f9fafb;
+    border-bottom-color: #e5e7eb;
+}
+body.light .user-modal .modal__title {
+    color: #1f2937;
+}
+body.light .user-modal .filter__input {
+    background: #ffffff;
+    border-color: #d1d5db;
+    color: #1f2937;
+}
+body.light .user-modal .user-password-card {
+    background: #f9fafb;
+    border-color: #e5e7eb;
+}
+
+/* Фильтры и панели */
+body.light .filters__row .filter {
+    background: transparent;
+}
+body.light .payments-card {
+    background: #ffffff;
+    border-color: #e5e7eb;
+}
+body.light .payments-card__top {
+    color: #6b7280;
+}
+body.light .payments-card__value {
+    color: #1f2937;
+}
+body.light .payments-period {
+    border-color: #d1d5db;
+}
+body.light .payments-period__btn {
+    background: #f9fafb;
+    color: #1f2937;
+    border-right-color: #d1d5db;
+}
+body.light .payments-period__btn.active {
+    background: #e5e7eb;
+}
+body.light .supply-form {
+    background: #ffffff;
+    border-color: #e5e7eb;
+}
+body.light .supply-product-card {
+    background: #f9fafb;
+    border-color: #e5e7eb;
+}
+body.light .supply-price-info input[disabled] {
+    background: #f3f4f6;
+    color: #6b7280;
+}
+body.light .supplies-supplier__reset {
+    background: #f3f4f6;
+    border-color: #d1d5db;
+    color: #1f2937;
+}
+body.light .supplies-supplier__reset:hover {
+    background: #e5e7eb;
+}
+
+/* Модалка поиска (materialSearchModal, workSearchModal и др.) */
+body.light #materialSearchModal .modal__content,
+body.light #workSearchModal .modal__content,
+body.light #createWorkModal .modal__content,
+body.light #directionModal .modal__content,
+body.light #editModelModal .modal__content {
+    background: #ffffff;
+    border-color: #e5e7eb;
+}
+body.light #materialSearchModal .modal__header,
+body.light #workSearchModal .modal__header {
+    background: #f9fafb;
+    border-bottom-color: #e5e7eb;
+}
+body.light #materialSearchModal .filter__input,
+body.light #workSearchModal .filter__input {
+    background: #ffffff;
+    border-color: #d1d5db;
+    color: #1f2937;
+}
+body.light .pagination-container .pagination__btn {
+    background: #ffffff;
+    border-color: #d1d5db;
+    color: #1f2937;
+}
+body.light .pagination-container .pagination__btn.active {
+    background: #2563eb;
+    color: white;
+}
+
+/* Графики и статистика */
+body.light .dashboard__stats .stat {
+    background: #ffffff;
+    border-color: #e5e7eb;
+}
+body.light .card--dark {
+    background: #ffffff;
+    border-color: #e5e7eb;
+}
+body.light .gauge__bg {
+    stroke: #e5e7eb;
+}
+body.light .gauge__percent {
+    color: #1f2937;
+}
+body.light .employees-stat-line {
+    background: #e5e7eb;
+}
+body.light .visits-area {
+    fill: rgba(37, 99, 235, 0.1);
+    stroke: #2563eb;
+}
+body.light .visits-y-axis {
+    color: #6b7280;
+}
+body.light .visits-axis {
+    color: #6b7280;
+}
+
+/* Выпадающие списки для комбобоксов */
+body.light .combobox__list {
+    background: #ffffff;
+    border-color: #d1d5db;
+}
+body.light .combobox__item:hover {
+    background: #f3f4f6;
+}
+body.light .combobox__input {
+    background: #ffffff;
+    border-color: #d1d5db;
+    color: #1f2937;
+}
+
+/* Активные элементы меню действий */
+body.light .actions__menu {
+    background: #ffffff;
+    border-color: #d1d5db;
+}
+body.light .actions__item {
+    color: #1f2937;
+}
+body.light .actions__item:hover {
+    background: #f3f4f6;
+}
+
+
+/* Модалка создания заявки (create-request) */
+body.light .modal#create-request .modal__content,
+body.light .modal#create-request .card {
+    background: #ffffff !important;
+    border-color: #e5e7eb !important;
+}
+body.light .modal#create-request .modal__header {
+    background: #f9fafb !important;
+    border-bottom-color: #e5e7eb !important;
+}
+body.light .modal#create-request .modal__title {
+    color: #1f2937 !important;
+}
+body.light .modal#create-request .modal__body {
+    background: #ffffff;
+}
+body.light .modal#create-request .filter__input,
+body.light .modal#create-request .dropdown__trigger {
+    background: #ffffff;
+    border-color: #d1d5db;
+    color: #1f2937;
+}
+body.light .modal#create-request .dropdown__menu {
+    background: #ffffff;
+    border-color: #d1d5db;
+}
+body.light .modal#create-request .dropdown__item:hover {
+    background: #f3f4f6;
+}
+body.light .modal#create-request .form-section__title {
+    color: #1f2937;
+    border-bottom-color: #e5e7eb;
+}
+body.light .modal#create-request .filter__checkbox {
+    color: #1f2937;
+}
+body.light .modal#create-request .form-actions .btn {
+    background: #f3f4f6;
+    color: #1f2937;
+}
+body.light .modal#create-request .form-actions .btn--primary {
+    background: #2563eb;
+    color: white;
+}
+body.light .modal#create-request .form-actions .btn--primary:hover {
+    background: #1d4ed8;
+}
+
+/* Модалка создания задачи (create-task) */
+body.light .modal-order#create-task .modal-order__content {
+    background: #ffffff !important;
+    border-color: #e5e7eb !important;
+}
+body.light .modal-order#create-task .modal__header {
+    background: #f9fafb !important;
+    border-bottom-color: #e5e7eb !important;
+}
+body.light .modal-order#create-task .modal__title {
+    color: #1f2937;
+}
+body.light .modal-order#create-task .modal__body {
+    background: #ffffff;
+}
+body.light .modal-order#create-task .filter__input,
+body.light .modal-order#create-task .dropdown__trigger,
+body.light .modal-order#create-task .combobox__input {
+    background: #ffffff;
+    border-color: #d1d5db;
+    color: #1f2937;
+}
+body.light .modal-order#create-task .dropdown__menu {
+    background: #ffffff;
+    border-color: #d1d5db;
+}
+body.light .modal-order#create-task .dropdown__item:hover {
+    background: #f3f4f6;
+}
+body.light .modal-order#create-task .task-order-block {
+    background: #f9fafb;
+    border-color: #e5e7eb;
+}
+body.light .modal-order#create-task .task-order-info {
+    color: #4b5563;
+}
+body.light .modal-order#create-task .btn {
+    background: #f3f4f6;
+    color: #1f2937;
+}
+body.light .modal-order#create-task .btn--primary {
+    background: #2563eb;
+    color: white;
+}
+
+/* Карточка заказа (в модалке просмотра) */
+body.light .order-card {
+    background: #ffffff !important;
+    border-color: #e5e7eb !important;
+}
+body.light .order-card .order-card__row {
+    border-bottom-color: #e5e7eb;
+    color: #1f2937;
+}
+body.light .order-card .order-card__text {
+    background: #f9fafb;
+    color: #1f2937;
+}
+body.light .order-card .order-card__label {
+    color: #6b7280;
+}
+body.light .order-card .order-card__title {
+    color: #1f2937;
+}
+
+/* Кнопка поиска поставщика (в поставках) */
+body.light .supplies-supplier__search {
+    background: #f3f4f6 !important;
+    border-color: #d1d5db !important;
+    color: #1f2937 !important;
+}
+body.light .supplies-supplier__search:hover {
+    background: #e5e7eb !important;
+}
+
+/* Карточка товара в поставках */
+body.light .supply-product-card {
+    background: #ffffff;
+    border-color: #e5e7eb;
+}
+body.light .supply-product-info .card-label {
+    color: #6b7280;
+}
+body.light .supply-product-info .card-value {
+    color: #1f2937;
+}
+body.light .supply-price-info input {
+    background: #ffffff;
+    border-color: #d1d5db;
+    color: #1f2937;
+}
+body.light .supply-price-info input[disabled] {
+    background: #f3f4f6;
+    color: #6b7280;
+}
+
+/* Общие кнопки, которые могли пропустить */
+body.light .btn {
+    background: #f3f4f6;
+    border-color: #d1d5db;
+    color: #1f2937;
+}
+body.light .btn:hover {
+    background: #e5e7eb;
+}
+body.light .btn--primary {
+    background: #2563eb;
+    border-color: transparent;
+    color: white;
+}
+body.light .btn--primary:hover {
+    background: #1d4ed8;
+}
+
+/* ========== ИСПРАВЛЕНИЕ ТЁМНОГО ФОНА ДЛЯ МОДАЛОК ========== */
+
+/* Модалка create-request (заявка) и её содержимое */
+body.light .order-form .modal__content,
+body.light .order-form .modal-order__content {
+    background: #ffffff !important;
+    border-color: #e5e7eb !important;
+}
+body.light .order-form .modal__header {
+    background: #f9fafb;
+    border-bottom-color: #e5e7eb;
+}
+body.light .order-form .modal-tabs__nav {
+    border-bottom-color: #e5e7eb;
+}
+body.light .order-form .modal-tabs__tab {
+    color: #4b5563;
+}
+body.light .order-form .modal-tabs__tab--active {
+    color: #2563eb;
+    border-bottom-color: #2563eb;
+}
+body.light .order-form .work-material-card,
+body.light .order-form .order-card,
+body.light .order-form .order-summary-card {
+    background: #ffffff;
+    border-color: #e5e7eb;
+}
+body.light .order-form .filter__input,
+body.light .order-form .dropdown__trigger,
+body.light .order-form .combobox__input,
+body.light .order-form .dropdown__search {
+    background: #ffffff;
+    border-color: #d1d5db;
+    color: #1f2937;
+}
+body.light .order-form .dropdown__menu {
+    background: #ffffff;
+    border-color: #d1d5db;
+}
+body.light .order-form .dropdown__item:hover {
+    background: #f3f4f6;
+}
+body.light .order-form .form-actions .btn {
+    background: #f3f4f6;
+    color: #1f2937;
+}
+body.light .order-form .form-actions .btn--primary {
+    background: #2563eb;
+    color: white;
+}
+body.light .order-form .btn:hover {
+    background: #e5e7eb;
+}
+
+/* Модалка работы (workModal) и поиска работ */
+body.light #workModal .modal__content,
+body.light #workSearchModal .modal__content {
+    background: #ffffff !important;
+    border-color: #e5e7eb !important;
+}
+body.light #workModal .modal__header,
+body.light #workSearchModal .modal__header {
+    background: #f9fafb;
+    border-bottom-color: #e5e7eb;
+}
+body.light #workModal .filter__input,
+body.light #workSearchModal .filter__input,
+body.light #workModal .dropdown__trigger,
+body.light #workSearchModal .dropdown__trigger {
+    background: #ffffff;
+    border-color: #d1d5db;
+    color: #1f2937;
+}
+body.light #workModal .dropdown__menu,
+body.light #workSearchModal .dropdown__menu {
+    background: #ffffff;
+    border-color: #d1d5db;
+}
+body.light #workModal .task-row .form-section label,
+body.light #workSearchModal .filters__row .filter__label {
+    color: #1f2937;
+}
+
+/* Модалка контрагента (create-client) – вкладка реквизиты, радио-кнопки */
+body.light .form-client-modal .modal-tab#tab-details .filter__checkbox {
+    color: #1f2937;
+}
+body.light .form-client-modal .modal-tab#tab-details .filter__checkbox input {
+    accent-color: #2563eb;
+}
+body.light .form-client-modal .modal-tab#tab-details label {
+    color: #1f2937;
+}
+body.light .form-client-modal .filter__label {
+    color: #1f2937;
+}
+body.light .form-client-modal .filter__input {
+    background: #ffffff;
+    border-color: #d1d5db;
+    color: #1f2937;
+}
+
+/* Для любых радио-кнопок и чекбоксов на всей странице */
+body.light .filter__checkbox {
+    color: #1f2937;
+}
+body.light input[type="radio"] + label,
+body.light input[type="checkbox"] + label {
+    color: #1f2937;
+}
+body.light input[type="radio"]:checked,
+body.light input[type="checkbox"]:checked {
+    accent-color: #2563eb;
+}
+
+/* Таблицы – границы и фоны */
+body.light .table td,
+body.light .table th {
+    border-bottom-color: #e5e7eb;
+}
+body.light .table tbody tr:nth-child(odd) td {
+    background: #f9fafb;
+}
+body.light .table tbody tr.selected td {
+    background: #e0e7ff;
+}
+body.light .table tbody tr:hover td {
+    background: #e5e7eb;
+}
+
+/* Дополнительно для пагинации */
+body.light .pagination__btn {
+    background: #ffffff;
+    border-color: #d1d5db;
+    color: #1f2937;
+}
+body.light .pagination__btn.active {
+    background: #2563eb;
+    color: white;
+}
+body.light .pagination__btn:disabled {
+    background: #f3f4f6;
+    color: #9ca3af;
+}
+
+.input-field {
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.2s ease;
+}
+
+.modal {
+    background: rgba(0,0,0,0.7);
+}
+.modal__content {
+    background: #1e1f2a;
+    border: 1px solid #2a2b38;
+    border-radius: 16px;
+    box-shadow: 0 20px 35px -10px black;
+}
+.modal__header,
+.modal__body,
+.modal-tabs__nav {
+    background: transparent;
+    color: #E5E7EB;
+}
+
+.input-field {
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.2s ease;
+}
+.input-field:focus {
+    border-color: #3B82F6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+    background-color: #1a1c2a; /* чуть темнее при фокусе */
+}
+
+body.light .order-form .modal-tabs__content {
+    border-color: #e5e7eb !important;  /* или #d1d5db */
+    background: #ffffff !important;    /* чтобы фон тоже стал белым, если нужно */
+}
+
+body.light .order-form .work-material-card .table td,
+body.light .order-form .work-material-card .table th {
+    color: #1f2937 !important;
+}
+
+body.light .order-form .work-material-card .table th {
+    background: #f3f4f6 !important;
+}
+body.light .order-form .work-material-card .table tbody tr:nth-child(odd) td {
+    background: #f9fafb !important;
+}
+body.light .order-form .work-material-card .table tbody tr:hover td {
+    background: #e5e7eb !important;
+}
+
+body.light .order-form .filter__label,
+body.light .order-form .form-section__title,
+body.light .order-form .wm-card-header h3,
+body.light .order-form .filter__checkbox,
+body.light .order-form .form-checkboxes label,
+body.light .order-form .materials-summary,
+body.light .order-form .works-total,
+body.light .order-form .task-order-info {
+    color: #1f2937 !important;
+}
+
+
+/* ========== СВЕТЛАЯ ТЕМА: БЛОК "РАБОЧАЯ ЭФФЕКТИВНОСТЬ" ========== */
+body.light .employees-stat__label,
+body.light .employees-stat__value {
+    color: #1f2937 !important;
+}
+body.light .employees-stat__label {
+    color: #4b5563 !important;  /* чуть светлее для подписей */
+}
+body.light .employees-stat__value {
+    color: #111827 !important;  /* тёмный для значений */
+}
+body.light .employees-stat-line {
+    background: #e5e7eb !important;
+}
+body.light .employees-stat__circle--prev,
+body.light .employees-stat__circle--current {
+    opacity: 0.8; /* чтобы кружки тоже были видны */
+}
+
+   .theme-toggle {
+    position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 22px;
+            transition: all 0.2s ease;
+            color: #3B82F6;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  z-index: 10000;             
+        }
+
+
+        /* Тёмный текст для суммы в модалках работы и материала */
+body.light #work-amount,
+body.light #material-amount {
+    color: #1f2937 !important;  /* тёмно-серый/чёрный */
+}
+
+body.light .payments-summary {
+    color: #1f2937; /* тёмный цвет для текста */
+}
+body.light .payments-summary span {
+    color: #1f2937; /* для чисел тоже */
+}
+
+/* Светлая тема: модалка печати документов */
+body.light #printDocumentsModal .modal__body p,
+body.light #printDocumentsModal .checkbox-label,
+body.light #printDocumentsModal .checkbox-label span {
+    color: #1f2937 !important;  /* тёмно-серый / чёрный */
+}
+body.light #printDocumentsModal .preview-icon {
+    color: #3b82f6 !important;  /* синий для иконок предпросмотра */
+}
+body.light #printDocumentsModal .preview-icon:hover {
+    color: #2563eb !important;  /* более тёмный синий при наведении */
+}
+body.light .work-material-card .wm-card-header h3 {
+    color: #1f2937 !important; /* тёмно-серый/чёрный */
+}
+
+body.light .dropdown__trigger,
+body.light .dropdown__item,
+body.light .dropdown__search {
+    color: #1f2937 !important;
+}
+body.light .dropdown__trigger {
+    background: #ffffff;
+    border-color: #d1d5db;
+}
+body.light .dropdown__menu {
+    background: #ffffff;
+    border-color: #d1d5db;
+}
+body.light .dropdown__item:hover {
+    background: #f3f4f6;
+}

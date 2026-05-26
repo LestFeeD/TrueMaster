@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>TrueMaster CRM — Вход в систему</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Базовые переменные (тёмная тема) */
+        :root {
+            --bg-gradient: radial-gradient(circle at 10% 30%, #0a0c12, #030507);
+            --card-bg: rgba(22, 24, 32, 0.95);
+            --card-border: rgba(72, 187, 255, 0.15);
+            --input-bg: #1F2937;
+            --input-border: #374151;
+            --input-focus-bg: #111827;
+            --text-primary: #F3F4F6;
+            --text-secondary: #E5E7EB;
+            --text-muted: #6B7280;
+            --error-bg: rgba(220, 38, 38, 0.1);
+            --error-border: #EF4444;
+            --error-text: #FCA5A5;
+        }
+
+        /* Светлая тема */
+        body.light {
+            --bg-gradient: radial-gradient(circle at 10% 30%, #e0e7ff, #cbd5e1);
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --card-border: rgba(59, 130, 246, 0.3);
+            --input-bg: #f3f4f6;
+            --input-border: #d1d5db;
+            --input-focus-bg: #ffffff;
+            --text-primary: #1f2937;
+            --text-secondary: #111827;
+            --text-muted: #4b5563;
+            --error-bg: rgba(220, 38, 38, 0.05);
+            --error-border: #ef4444;
+            --error-text: #b91c1c;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            transition: background 0.3s ease;
+        }
+
+        /* Контейнер карточки */
+        .login-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 32px;
+            width: 100%;
+            max-width: 440px;
+            padding: 40px 32px 44px;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.5), 0 0 0 1px var(--card-border);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.3s ease;
+            border: 1px solid var(--card-border);
+            position: relative;
+        }
+
+        .login-card:hover {
+            box-shadow: 0 30px 55px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(72, 187, 255, 0.3);
+        }
+
+        /* Кнопка переключения темы */
+        .theme-toggle {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(59, 130, 246, 0.15);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 22px;
+            transition: all 0.2s ease;
+            color: #3B82F6;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            z-index: 10;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(59, 130, 246, 0.3);
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        /* Логотип и приветствие */
+        .brand {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: baseline;
+            gap: 4px;
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #FFFFFF 0%, #9CA3AF 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        body.light .logo {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+        }
+
+        .logo-true {
+            font-weight: 800;
+            background: linear-gradient(135deg, #60A5FA, #3B82F6);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .logo-master {
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        .welcome {
+            color: var(--text-secondary);
+            font-size: 20px;
+            font-weight: 500;
+            margin-top: 12px;
+            margin-bottom: 6px;
+        }
+
+        .sub {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        /* Поля формы */
+        .input-group {
+            margin-bottom: 24px;
+        }
+
+        .input-icon {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-icon span {
+            position: absolute;
+            left: 14px;
+            color: var(--text-muted);
+            font-size: 18px;
+            transition: color 0.2s;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 14px 16px 14px 46px;
+            background-color: var(--input-bg);
+            border: 1px solid var(--input-border);
+            border-radius: 20px;
+            font-size: 15px;
+            color: var(--text-primary);
+            transition: all 0.2s;
+            outline: none;
+            font-weight: 400;
+        }
+
+        .input-field:focus {
+            border-color: #3B82F6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+            background-color: var(--input-focus-bg);
+        }
+
+        .input-field::placeholder {
+            color: var(--text-muted);
+        }
+
+        /* Кнопка входа */
+        .login-btn {
+            width: 100%;
+            background: linear-gradient(95deg, #3B82F6, #2563EB);
+            border: none;
+            padding: 14px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 16px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: 8px;
+            letter-spacing: 0.3px;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+
+        .login-btn:hover {
+            background: linear-gradient(95deg, #2563EB, #1D4ED8);
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
+        }
+
+        .login-btn:active {
+            transform: translateY(1px);
+        }
+
+        /* Ошибка */
+        .error-message {
+            background: var(--error-bg);
+            border-left: 3px solid var(--error-border);
+            border-radius: 14px;
+            padding: 12px 16px;
+            margin-top: 20px;
+            color: var(--error-text);
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            backdrop-filter: blur(4px);
+        }
+
+        .error-message span:first-child {
+            font-size: 18px;
+        }
+
+        .error-message.hide {
+            display: none;
+        }
+
+        /* Доп. ссылка */
+        .info-text {
+            text-align: center;
+            margin-top: 32px;
+            font-size: 12px;
+            color: var(--text-muted);
+            border-top: 1px solid rgba(45, 55, 72, 0.3);
+            padding-top: 24px;
+        }
+
+        body.light .info-text {
+            border-top-color: rgba(0, 0, 0, 0.1);
+        }
+
+        /* Адаптивность */
+        @media (max-width: 500px) {
+            .login-card {
+                padding: 32px 24px 36px;
+            }
+
+            .logo {
+                font-size: 28px;
+            }
+
+            .input-field {
+                padding: 12px 16px 12px 44px;
+            }
+
+            .theme-toggle {
+                width: 38px;
+                height: 38px;
+                font-size: 18px;
+                bottom: 16px;
+                right: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-card">
+
+        <div class="brand">
+            <div class="logo">
+                <span class="logo-true">True</span><span class="logo-master">Master</span>
+            </div>
+            <div class="welcome">Добро пожаловать</div>
+            <div class="sub">Войдите в учётную запись</div>
+        </div>
+
+        <div class="input-group">
+            <div class="input-icon">
+                <span>📧</span>
+                <input type="email" id="email" class="input-field" placeholder="Электронная почта" autocomplete="email">
+            </div>
+        </div>
+
+        <div class="input-group">
+            <div class="input-icon">
+                <span>🔒</span>
+                <input type="password" id="password" class="input-field" placeholder="Пароль"
+                    autocomplete="current-password">
+            </div>
+        </div>
+
+        <button class="login-btn" onclick="login()">Войти в CRM →</button>
+
+        <div id="error" class="error-message hide">
+            <span>⚠️</span>
+            <span>Неверный email или пароль. Попробуйте ещё раз.</span>
+        </div>
+
+        <div class="info-text">
+            TrueMaster CRM — безопасный доступ к системе
+        </div>
+    </div>
+    <div class="theme-toggle" id="themeToggle" title="Переключить тему">🌙</div>
+
+
+    <script src="js/login.js" defer></script>
+
+</body>
+
+</html>

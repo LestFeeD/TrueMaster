@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/module.css">
+    <link rel="stylesheet" href="css/state.css">
+    <link rel="stylesheet" href="css/moduleForm/formClient.css">
+
+</head>
+
+<body>
+    <button onclick="document.getElementById('create-client').classList.add('active')">Открыть форму
+        контрагента</button>
+
+    <!-- Модальное окно -->
+    <div class="modal" id="create-client">
+        <div class="modal__overlay" onclick="document.getElementById('create-client').classList.remove('active')"></div>
+
+        <div class="modal__content">
+            <div class="modal__header">
+
+                <h2 class="modal__title">Добавление нового контрагента</h2>
+                <button class="modal__close"
+                    onclick="document.getElementById('create-client').classList.remove('active')">✕</button>
+            </div>
+            <div class="modal__body">
+
+                <!-- Вкладки -->
+                <div class="modal-tabs">
+                    <div class="modal-tabs__nav">
+                        <button class="modal-tabs__tab modal-tabs__tab--active">Клиент</button>
+                        <button class="modal-tabs__tab" data-tab="tab-details">Реквизиты</button>
+                        <button class="modal-tabs__tab" data-tab="tab-contracts">Договоры</button>
+                        <button class="modal-tabs__tab" data-tab="tab-files">Файлы</button>
+                        <button class="modal-tabs__tab" data-tab="tab-orders">Заказы</button>
+                    </div>
+
+                    <div class="modal-tabs__content">
+
+                        <!-- ===== Вкладка Клиент ===== -->
+                        <div class="modal-tab tab-content tab-content--active" id="tab-client">
+
+                            <!-- ===== Основная информация ===== -->
+                            <div class="form-section">
+
+                                <div class="filter">
+                                    <label class="filter__label">ФИО клиента / Наименование организации</label>
+                                    <input class="filter__input" type="text" placeholder="Введите ФИО или название">
+                                </div>
+
+                                <div class="filters__row">
+                                    <div class="filter filter--grow">
+                                        <label class="filter__label">Контактный телефон</label>
+                                        <input class="filter__input" type="text" placeholder="+7 (999) 999-99-99">
+                                    </div>
+
+                                    <div class="filter filter--grow">
+                                        <label class="filter__label">Email</label>
+                                        <input class="filter__input" type="email" placeholder="example@mail.com">
+                                    </div>
+                                </div>
+
+                                <div class="filters__row">
+                                    <div class="filter filter--grow">
+                                        <label class="filter__label">Город</label>
+                                        <div class="combobox">
+                                            <input class="filter__input combobox__input" placeholder="Выберите город">
+                                            <div class="combobox__list">
+                                                <div class="combobox__item">Москва</div>
+                                                <div class="combobox__item">Санкт-Петербург</div>
+                                                <div class="combobox__item">Казань</div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="filter filter--grow">
+                                        <label class="filter__label">Улица</label>
+                                        <input class="filter__input" type="text" placeholder="Улица">
+                                    </div>
+
+                                    <div class="filter filter--small">
+                                        <label class="filter__label">Дом</label>
+                                        <input class="filter__input" type="text" placeholder="№">
+                                    </div>
+                                </div>
+
+                                <div class="filters__row">
+                                    <div class="filter filter--grow">
+                                        <label class="filter__label">Web визитка</label>
+                                        <input class="filter__input" type="text"
+                                            placeholder="Ссылка на сайт или соцсети">
+                                    </div>
+
+                                    <div class="filter filter--grow">
+                                        <label class="filter__label">Комментарий</label>
+                                        <input class="filter__input" type="text" placeholder="Комментарий">
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <!-- ===== Настройки ===== -->
+                            <div class="work-material-card">
+
+                                <div class="wm-card-header">
+                                    <h3>Настройки</h3>
+                                </div>
+
+                                <div class="wm-card-body">
+
+                                    <div class="filters__row">
+                                        <div class="filter filter--grow">
+                                            <label class="filter__label">Тип контрагента</label>
+                                            <div class="combobox">
+                                                <input class="filter__input combobox__input" placeholder="Выберите тип">
+                                                <div class="combobox__list">
+                                                    <div class="combobox__item">Физическое лицо</div>
+                                                    <div class="combobox__item">Юридическое лицо</div>
+                                                    <div class="combobox__item">ИП</div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="filter filter--small">
+                                            <label class="filter__label">Скидка на работы (%)</label>
+                                            <input class="filter__input" type="number" placeholder="0">
+                                        </div>
+
+                                        <div class="filter filter--small">
+                                            <label class="filter__label">Скидка на товары (%)</label>
+                                            <input class="filter__input" type="number" placeholder="0">
+                                        </div>
+                                    </div>
+
+                                    <div class="form-actions" style="margin-top:15px;">
+                                        <button class="btn btn--primary">Сохранить</button>
+                                        <button class="btn">Отмена</button>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ===== Вкладка Реквизиты ===== -->
+                        <div class="modal-tab tab-content" id="tab-details">
+
+                            <!-- Правовой статус -->
+                            <div class="form-section">
+                                <label class="filter__label">Правовой статус</label>
+                                <div class="filters__row">
+                                    <label class="filter__checkbox">
+                                        <input type="radio" name="legal-status" value="physical" checked>
+                                        Физическое лицо
+                                    </label>
+                                    <label class="filter__checkbox">
+                                        <input type="radio" name="legal-status" value="legal">
+                                        Юридическое лицо
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- ===== Физическое лицо ===== -->
+                            <div class="legal-section legal-physical">
+                                <div class="form-section">
+                                    <label class="filter__label ">ИНН</label>
+                                    <input class="filter__input" type="text" placeholder="Введите ИНН">
+                                </div>
+
+                                <div class="form-section">
+                                    <label class="filter__label">Паспортные данные</label>
+                                    <hr>
+                                    <div class="filters__row passport-row">
+                                        <div class="filter filter--small">
+                                            <input class="filter__input" type="text" placeholder="Серия">
+                                        </div>
+                                        <div class="filter filter--small">
+                                            <input class="filter__input" type="text" placeholder="Номер">
+                                        </div>
+                                        <div class="filter filter--medium">
+                                            <input class="filter__input" type="date" placeholder="Дата выдачи">
+                                        </div>
+                                    </div>
+
+                                    <div class="filters__row">
+                                        <div class="filter filter--grow">
+                                            <input class="filter__input" type="text" placeholder="Код подразделения">
+                                        </div>
+                                        <div class="filter filter--grow">
+                                            <input class="filter__input" type="text" placeholder="Кем выдан">
+                                        </div>
+                                    </div>
+
+                                    <div class="filters__row">
+                                        <div class="filter filter--grow">
+                                            <input class="filter__input" type="date" placeholder="Дата рождения">
+                                        </div>
+                                        <div class="filter filter--grow">
+                                            <input class="filter__input" type="text" placeholder="Место рождения">
+                                        </div>
+                                    </div>
+
+                                    <div class="filters__row">
+                                        <div class="filter filter--grow">
+                                            <label class="filter__label">Город</label>
+                                            <div class="combobox">
+                                                <input class="filter__input combobox__input"
+                                                    placeholder="Выберите город">
+                                                <div class="combobox__list">
+                                                    <div class="combobox__item">Москва</div>
+                                                    <div class="combobox__item">Санкт-Петербург</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="filter filter--grow">
+                                            <label class="filter__label">Улица</label>
+                                            <input class="filter__input" type="text">
+                                        </div>
+                                        <div class="filter filter--small">
+                                            <label class="filter__label">Дом</label>
+                                            <input class="filter__input" type="text">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- ===== Юридическое лицо ===== -->
+                            <div class="legal-section legal-legal" style="display:none;">
+                                <div class="form-section">
+                                    <label class="filter__label">ИНН</label>
+                                    <input class="filter__input" type="text" placeholder="Введите ИНН">
+                                </div>
+
+                                <div class="form-section">
+                                    <label class="filter__label">Юридическое название</label>
+                                    <input class="filter__input" type="text" placeholder="Введите название организации">
+                                </div>
+
+                                <div class="form-section director-section">
+                                    <label class="filter__label">ФИО директора</label>
+                                    <div class="filters__row">
+                                        <div class="filter filter--small"><input class="filter__input" type="text"
+                                                placeholder="Фамилия"></div>
+                                        <div class="filter filter--small"><input class="filter__input" type="text"
+                                                placeholder="Имя"></div>
+                                        <div class="filter filter--small"><input class="filter__input" type="text"
+                                                placeholder="Отчество"></div>
+                                    </div>
+                                </div>
+
+                                <div class="form-section">
+                                    <label class="filter__label">Действующий на основании</label>
+                                    <input class="filter__input" type="text">
+                                </div>
+
+                                <div class="form-section">
+                                    <label class="filter__label">Юридический адрес</label>
+                                    <input class="filter__input" type="text">
+                                </div>
+
+                                <div class="filters__row">
+                                    <div class="filter filter--grow">
+                                        <label class="filter__label">ОГРН</label>
+                                        <input class="filter__input" type="text">
+                                    </div>
+                                    <div class="filter filter--grow">
+                                        <label class="filter__label">КПП</label>
+                                        <input class="filter__input" type="text">
+                                    </div>
+                                    <div class="filter filter--grow">
+                                        <label class="filter__label">ОКПО</label>
+                                        <input class="filter__input" type="text">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- ===== Банковские реквизиты ===== -->
+                            <div class="form-section">
+                                <label class="filter__label">Банковские реквизиты</label>
+                                <div class="filters__row">
+                                    <div class="filter filter--grow">
+                                        <input class="filter__input" type="text" placeholder="БИК">
+                                    </div>
+                                    <div class="filter filter--grow">
+                                        <input class="filter__input" type="text" placeholder="Банк">
+                                    </div>
+                                </div>
+                                <div class="filters__row">
+                                    <div class="filter filter--grow">
+                                        <input class="filter__input" type="text" placeholder="Расчетный счет">
+                                    </div>
+                                    <div class="filter filter--grow">
+                                        <input class="filter__input" type="text" placeholder="Корр. счет">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Кнопки -->
+                            <div class="form-actions" style="margin-top:15px;">
+                                <button class="btn btn--primary">Сохранить</button>
+                                <button class="btn">Отмена</button>
+                            </div>
+
+                        </div>
+
+                        <!-- ===== JS для переключения физ/юр лица ===== -->
+                        <script>
+                            const radios = document.querySelectorAll('input[name="legal-status"]');
+                            const physicalSection = document.querySelector('.legal-physical');
+                            const legalSection = document.querySelector('.legal-legal');
+
+                            radios.forEach(radio => {
+                                radio.addEventListener('change', () => {
+                                    if (radio.value === 'physical' && radio.checked) {
+                                        physicalSection.style.display = 'block';
+                                        legalSection.style.display = 'none';
+                                    } else if (radio.value === 'legal' && radio.checked) {
+                                        physicalSection.style.display = 'none';
+                                        legalSection.style.display = 'block';
+                                    }
+                                });
+                            });
+                        </script>
+
+                        <!-- ===== Вкладка Договоры ===== -->
+                        <div class="modal-tab tab-content" id="tab-contracts">
+                            <div class="modal__body">
+
+                                <!-- Кнопка Добавить договор -->
+                                <div class="form-actions" style="margin-bottom: 15px;">
+                                    <button class="btn btn--primary" onclick="openContractModal()">Добавить
+                                        договор</button>
+                                </div>
+
+                                <!-- Таблица договоров -->
+                                <div class="table-wrapper">
+                                    <table class="table">
+                                        <thead>
+                                            <tr>
+                                                <th>Наименование</th>
+                                                <th>Состояние</th>
+                                                <th>Дата создания</th>
+                                                <th>Комментарий</th>
+                                                <th>Номер, дата</th>
+                                                <th>Дата окончания договора</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <!-- Пример строки -->
+                                            <tr>
+                                                <td>Договор №1</td>
+                                                <td>Активный</td>
+                                                <td>01.03.2026</td>
+                                                <td>Тестовый комментарий</td>
+                                                <td>123 от 01.03.2026</td>
+                                                <td>01.03.2027</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- ===== Вкладка Файлы ===== -->
+                        <div class="modal-tab tab-content" id="tab-files">
+                            <div class="modal__body">
+
+                                <!-- Кнопка Загрузить файл -->
+                                <div class="form-actions" style="margin-bottom: 15px;">
+                                    <button class="btn btn--primary">Загрузить файл</button>
+                                </div>
+
+                                <!-- Список файлов -->
+                                <div class="file-list">
+                                    <!-- Пример файла -->
+                                    <div class="file-item">
+                                        <div class="file-icon">📄</div>
+                                        <div class="file-name">Документ_1.pdf</div>
+                                        <button class="file-remove">✕</button>
+                                    </div>
+                                    <div class="file-item">
+                                        <div class="file-icon">🖼️</div>
+                                        <div class="file-name">Картинка_1.png</div>
+                                        <button class="file-remove">✕</button>
+                                    </div>
+                                </div>
+
+                                <!-- Кнопки действий -->
+                                <div class="form-actions" style="margin-top: 15px;">
+                                    <button class="btn btn--primary">Сохранить</button>
+                                    <button class="btn">Отмена</button>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- ===== Вкладка Заказы ===== -->
+                        <div class="modal-tab tab-content" id="tab-orders">
+                            <div class="modal__body">
+
+                                <!-- Фильтр по статусу заказа -->
+                                <div class="form-section" style="margin-bottom: 15px;">
+                                    <label class="filter__label">Статус заказа</label>
+                                    <div class="combobox">
+                                        <input class="filter__input combobox__input" placeholder="Выберите статус">
+                                        <div class="combobox__list">
+                                            <div class="combobox__item">Новый</div>
+                                            <div class="combobox__item">В работе</div>
+                                            <div class="combobox__item">Завершён</div>
+                                            <div class="combobox__item">Отменён</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Таблица заказов -->
+                                <div class="table-wrapper">
+                                    <table class="table">
+                                        <thead>
+                                            <tr>
+                                                <th>Номер</th>
+                                                <th>Дата</th>
+                                                <th>Модель</th>
+                                                <th>Статус</th>
+                                                <th>Стоимость</th>
+                                                <th>Оплачено</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <!-- Пример строки -->
+                                            <tr>
+                                                <td>001</td>
+                                                <td>07.03.2026</td>
+                                                <td>Модель X</td>
+                                                <td>В работе</td>
+                                                <td>5000 ₽</td>
+                                                <td>Да</td>
+                                            </tr>
+                                            <tr>
+                                                <td>002</td>
+                                                <td>05.03.2026</td>
+                                                <td>Модель Y</td>
+                                                <td>Новый</td>
+                                                <td>3000 ₽</td>
+                                                <td>Нет</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно для добавления договора -->
+    <div class="modal" id="create-contract">
+        <div class="modal__overlay" onclick="closeContractModal(event)"></div>
+
+        <div class="modal__content">
+            <div class="modal__header">
+                <h2 class="modal__title">Добавление договора</h2>
+                <button class="modal__close" onclick="closeContractModal(event)">✕</button>
+            </div>
+            <div class="modal__body">
+
+                <!-- Вкладки -->
+                <div class="modal-tabs">
+                    <div class="modal-tabs__nav">
+                        <button class="modal-tabs__tab modal-tabs__tab--active"
+                            data-tab="contract-main">Договор</button>
+                        <button class="modal-tabs__tab" data-tab="contract-files">Файлы</button>
+                    </div>
+
+                    <div class="modal-tabs__content">
+
+                        <!-- Вкладка Договор -->
+                        <div class="modal-tab tab-content tab-content--active" id="contract-main">
+                            <div class="form-section">
+                                <label class="filter__label">Состояние</label>
+                                <div class="combobox">
+                                    <input class="filter__input combobox__input" placeholder="Выберите состояние">
+                                    <div class="combobox__list">
+                                        <div class="combobox__item">Новый</div>
+                                        <div class="combobox__item">В работе</div>
+                                        <div class="combobox__item">Завершен</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-section">
+                                <label class="filter__label">Наименование договора</label>
+                                <input class="filter__input" type="text" placeholder="Введите название">
+                            </div>
+                            <div class="filters__row">
+                                <div class="filter filter--grow">
+                                    <label class="filter__label">Номер</label>
+                                    <input class="filter__input" type="text" placeholder="Введите номер">
+                                </div>
+                                <div class="filter filter--grow">
+                                    <label class="filter__label">Дата от</label>
+                                    <input class="filter__input" type="date">
+                                </div>
+                            </div>
+                            <div class="form-section">
+                                <label class="filter__label">Дата окончания</label>
+                                <input class="filter__input" type="date">
+                            </div>
+                            <div class="form-section">
+                                <label class="filter__label">Комментарий</label>
+                                <textarea class="filter__input" rows="3"></textarea>
+                            </div>
+                            <div class="form-actions" style="margin-top:15px;">
+                                <button class="btn btn--primary">Сохранить</button>
+                                <button class="btn"
+                                    onclick="document.getElementById('create-contract').classList.remove('active')">Отмена</button>
+                            </div>
+                        </div>
+
+                        <!-- Вкладка Файлы -->
+                        <div class="modal-tab tab-content" id="contract-files">
+                            <div class="form-actions" style="margin-bottom: 15px;">
+                                <button class="btn btn--primary">Загрузить файл</button>
+                            </div>
+                            <div class="file-list">
+                                <div class="file-item">
+                                    <div class="file-icon">📄</div>
+                                    <div class="file-name">Документ_пример.pdf</div>
+                                    <button class="file-remove">✕</button>
+                                </div>
+                            </div>
+                            <div class="form-actions" style="margin-top:15px;">
+                                <button class="btn btn--primary">Сохранить</button>
+                                <button class="btn"
+                                    onclick="document.getElementById('create-contract').classList.remove('active')">Отмена</button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ===== Вкладка Файлы ===== -->
+    <div class="modal-tab tab-content" id="tab-files">
+        <div class="modal__body">
+
+            <!-- Кнопка Загрузить файл -->
+            <div class="form-actions" style="margin-bottom: 15px;">
+                <button class="btn btn--primary">Загрузить файл</button>
+            </div>
+
+            <!-- Список файлов -->
+            <div class="file-list">
+                <!-- Пример файла -->
+                <div class="file-item">
+                    <div class="file-icon">📄</div>
+                    <a href="files/Документ_1.pdf" target="_blank" class="file-name">Документ_1.pdf</a>
+                    <button class="file-remove">✕</button>
+                </div>
+                <div class="file-item">
+                    <div class="file-icon">🖼️</div>
+                    <div class="file-name">Картинка_1.png</div>
+                    <button class="file-remove">✕</button>
+                </div>
+            </div>
+
+            <!-- Кнопки действий -->
+            <div class="form-actions" style="margin-top: 15px;">
+                <button class="btn btn--primary">Сохранить</button>
+                <button class="btn">Отмена</button>
+            </div>
+
+        </div>
+
+        <script>
+            document.querySelectorAll('.file-remove').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    btn.closest('.file-item').remove();
+                });
+            });
+        </script>
+        <script>
+            document.querySelectorAll('.file-name').forEach(file => {
+                file.addEventListener('click', () => {
+                    const url = file.dataset.url; // путь к файлу
+                    window.open(url, '_blank');    // открывает в новой вкладке
+                });
+            });
+        </script>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            // ===== вкладки клиента =====
+
+            const clientModal = document.getElementById("create-client");
+
+            const clientTabs = clientModal.querySelectorAll(".modal-tabs__nav > .modal-tabs__tab");
+            const clientContents = clientModal.querySelectorAll(".modal-tabs__content > .modal-tab");
+
+            clientTabs.forEach(tab => {
+
+                tab.addEventListener("click", function () {
+
+                    const target = this.dataset.tab || "tab-client";
+
+                    clientTabs.forEach(t => t.classList.remove("modal-tabs__tab--active"));
+                    clientContents.forEach(c => c.classList.remove("tab-content--active"));
+
+                    this.classList.add("modal-tabs__tab--active");
+
+                    clientModal.querySelector("#" + target).classList.add("tab-content--active");
+
+                });
+
+            });
+
+
+            // ===== вкладки договора =====
+
+            const contractModal = document.getElementById("create-contract");
+
+            const contractTabs = contractModal.querySelectorAll(".modal-tabs__tab");
+            const contractContents = contractModal.querySelectorAll(".modal-tab");
+
+            contractTabs.forEach(tab => {
+
+                tab.addEventListener("click", function () {
+
+                    const target = this.dataset.tab;
+
+                    contractTabs.forEach(t => t.classList.remove("modal-tabs__tab--active"));
+                    contractContents.forEach(c => c.classList.remove("tab-content--active"));
+
+                    this.classList.add("modal-tabs__tab--active");
+
+                    contractModal.querySelector("#" + target)
+                        .classList.add("tab-content--active");
+
+                });
+
+            });
+
+        });
+        function openContractModal() {
+
+            const modal = document.getElementById('create-contract');
+
+            modal.classList.add('active');
+
+            const tabs = modal.querySelectorAll('.modal-tabs__tab');
+            const contents = modal.querySelectorAll('.modal-tab');
+
+            tabs.forEach(t => t.classList.remove('modal-tabs__tab--active'));
+            contents.forEach(c => c.classList.remove('tab-content--active'));
+
+            tabs[0].classList.add('modal-tabs__tab--active');
+            contents[0].classList.add('tab-content--active');
+
+        }
+
+        function closeContractModal(e) {
+
+            e.stopPropagation();
+
+            document.getElementById('create-contract').classList.remove('active');
+
+        }
+    </script>
+
+
+</body>
+
+</html>

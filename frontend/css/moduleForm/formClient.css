@@ -1,0 +1,297 @@
+/* ================== Основные стили ================== 
+
+/* Модальное окно */
+.form-client-modal .modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+}
+
+.form-client-modal .modal-tab { 
+    display: none; /* скрыть все вкладки по умолчанию */
+}
+
+.form-client-modal .tab-content--active {
+    display: block; /* только активная вкладка видна */
+}
+
+.form-client-modal .tab-content--active {
+    display: block;
+}
+
+.form-client-modal .modal.active {
+  display: block;
+}
+
+.form-client-modal .modal__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.form-client-modal .modal__content {
+  position: relative;
+  max-width: 1100px;
+  margin: 50px auto;
+  background: #21222d;
+  border-radius: 6px;
+  overflow: auto;  /* header до края */
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;   /* не больше 90% высоты экрана */
+
+   border:1px solid #ffffff;   /* белая/светлая рамка */
+  border-radius:8px;          /* скругление */
+}
+
+/* Header */
+.form-client-modal .modal__header {
+  display: flex;
+  justify-content: space-between; /* заголовок слева, крестик справа */
+  align-items: center;            /* выравнивание по вертикали */
+  background: #262836;
+  padding: 10px 15px;             /* отступы сверху/снизу и по бокам */
+  border-bottom: 1px solid #2a2b38;
+  border-top-left-radius: 6px;
+  border-top-right-radius: 6px;
+}
+
+.form-client-modal .modal__body {
+  padding: 20px; /* отступы для формы */
+  overflow-y: auto;
+}
+
+.form-client-modal .modal__title {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+  line-height: 1.2;
+  padding-left: 10px;
+}
+
+.form-client-modal.modal__close {
+  background: none;
+  border: none;
+  font-size: 18px;
+  color: #9CA3AF;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+/* Вкладки */
+.form-client-modal .modal-tabs__nav {
+  display: flex;
+  gap: 10px;
+  margin: 15px 0;
+  border-bottom: 1px solid #2a2b38;
+}
+
+.form-client-modal .modal-tabs__tab {
+  background: none;
+  border: none;
+  color: #9CA3AF;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.form-client-modal .modal-tabs__tab--active {
+  color: #fff;
+  border-bottom: 2px solid #3B82F6;
+}
+
+/* Поля формы */
+.form-client-modal .filter {
+  margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-client-modal .filter__label {
+        display: block;      /* важно! */
+  margin-bottom: 8px;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+
+
+.form-client-modal .filter__input {
+  padding: 6px 10px;
+  background: #262836;
+  border: 1px solid #2a2b38;
+  border-radius: 4px;
+  color: #fff;
+  font-size: 14px;
+}
+
+/* Ряды полей */
+.form-client-modal .filters__row {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.form-client-modal .filter--grow {
+  flex: 1;
+}
+
+.form-client-modal .filter--small {
+  flex: 0 0 100px;
+}
+
+/* Комбобоксы */
+.form-client-modal .combobox {
+  position: relative;
+}
+
+.form-client-modal .combobox__list {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background: #262836;
+  border: 1px solid #2a2b38;
+  border-radius: 4px;
+  max-height: 120px;
+  overflow-y: auto;
+  z-index: 2;
+}
+
+.form-client-modal .combobox__item {
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+.form-client-modal .combobox__item:hover {
+  background: #2a2b38;
+}
+
+/* Карточки внутри модального окна */
+.form-client-modal .work-material-card {
+  background: #21222d;
+  border: 1px solid #2a2b38;
+  padding: 10px;
+  margin-bottom: 20px;
+  border-radius: 6px;
+}
+
+.form-client-modal .wm-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.form-client-modal .wm-card-header h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+/* Кнопки */
+.form-client-modal .form-client-modal .btn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  background: #3B82F6;
+  color: #fff;
+  font-size: 14px;
+}
+
+.form-client-modal .btn:hover {
+  background: #2563eb;
+}
+
+.form-client-modal .btn--primary {
+  background: #10B981;
+}
+
+.form-client-modal .btn--primary:hover {
+  background: #059669;
+}
+
+.form-client-modal .btn--small {
+  padding: 4px 8px;
+  font-size: 12px;
+}
+
+.passport-row .filter {
+    margin-bottom: 10px; /* отступ снизу */
+}
+
+.passport-row .filter--small {
+    flex: 0 0 120px; /* увеличиваем ширину серии и номера */
+}
+
+.passport-row .filter--medium {
+    flex: 0 0 180px; /* уменьшаем ширину даты выдачи */
+}
+
+.director-section .filters__row .filter {
+    margin-right: 10px; /* отступ между фамилия/имя/отчество */
+    margin-bottom: 10px; /* снизу отступ */
+}
+
+.form-section {
+    margin-bottom: 15px; /* отступ между секциями */
+}
+
+.filter__input {
+    padding: 6px 10px; /* чуть больше внутренний отступ */
+}
+
+
+
+/* Список файлов */
+.file-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.file-item {
+  display: flex;
+  align-items: center;
+  background: #2a2b38;
+  padding: 8px 10px;
+  border-radius: 4px;
+  gap: 10px;
+}
+
+.file-icon {
+  font-size: 20px; /* или можно использовать <img> */
+  flex-shrink: 0;
+}
+
+.file-name {
+  flex-grow: 1;
+  color: #fff;
+  font-size: 14px;
+  word-break: break-word;
+}
+
+.file-remove {
+  background: none;
+  border: none;
+  color: #f87171;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* Уменьшенный combobox для статуса заказа */
+#tab-orders .combobox__input {
+    width: 170px;
+    height: 30px;          /* меньше стандартного */
+    font-size: 13px;       /* чуть меньше текста */
+    padding: 4px 8px;      /* внутренние отступы */
+}
+#tab-orders .combobox__list {
+        min-width: 120px;
+    max-height: 150px;     /* чтобы список не был слишком высоким */
+    overflow-y: auto;
+}

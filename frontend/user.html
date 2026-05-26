@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Пользователи</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/module.css">
+  <link rel="stylesheet" href="css/state.css">
+  <link rel="stylesheet" href="css/moduleForm/formUser.css">
+  <link rel="stylesheet" href="css/moduleForm/formOrder.css">
+
+</head>
+
+<body class="crm">
+
+  <header class="header">
+    <div class="header__logo">
+      <span class="logo-true">True</span><span class="logo-master">Master</span>
+    </div>
+    <div class="header__user"></div>
+  </header>
+
+  <aside class="sidebar">
+    <nav class="menu">
+      <ul class="menu__list">
+        <li class="menu__item"><a href="main.html">Заявки</a></li>
+        <li class="menu__item"><a href="task.html">Задачи</a></li>
+        <li class="menu__item"><a href="supplies.html">Поставки</a></li>
+        <li class="menu__item"><a href="payment.html">Платежи</a></li>
+        <li class="menu__item"><a href="mainInf.html">Статистика</a></li>
+        <li class="menu__item"><a href="user.html">Пользователи</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main class="content">
+    <section class="users">
+
+      <!-- Фильтры -->
+      <div class="users__filters">
+        <div class="filters__row">
+
+
+          <!-- Имя -->
+          <div class="filter">
+            <label class="filter__label">Имя</label>
+            <input class="filter__input" type="text" placeholder="Введите имя">
+          </div>
+
+
+
+          <!-- Права -->
+          <div class="form-section">
+            <div class="filter filter--dropdown">
+              <label class="filter__label">Должность</label>
+
+              <div class="dropdown">
+                <div class="dropdown__trigger">Выберите должность</div>
+
+                <div class="dropdown__menu">
+                  <input class="dropdown__search" type="text" placeholder="Поиск должности">
+
+
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+
+        </div>
+      </div>
+
+      <!-- Кнопка добавления нового пользователя -->
+      <div class="users__toolbar">
+        <button class="btn btn--primary" onclick="openUserModal()">+ Новый пользователь</button>
+      </div>
+
+      <!-- Таблица пользователей -->
+      <div class="users__table">
+        <table class="table">
+          <thead class="table__head">
+            <tr>
+              <th></th> <!-- Настройка -->
+              <th>Имя</th>
+              <th>Телефон</th>
+              <th>Почта</th>
+              <th>Должность</th>
+              <th>Права</th>
+              <th>Последнее посещение</th>
+              <th>Комментарий</th>
+            </tr>
+          </thead>
+          <tbody class="table__body">
+
+
+
+          </tbody>
+        </table>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- МОДАЛЬНОЕ ОКНО ДОБАВЛЕНИЯ ПОЛЬЗОВАТЕЛЯ -->
+  <div class="modal-product user-modal" id="create-user">
+    <div class="modal__overlay" onclick="closeUserModal(event)"></div>
+
+    <form class="modal__content" id="user-form" onsubmit="submitUserForm(event)">
+
+      <!-- HEADER -->
+      <div class="modal__header">
+        <h2 class="modal__title">Пользователь</h2>
+        <button type="button modal__close close-request" class="modal__close" onclick="closeUserModal()">✕</button>
+      </div>
+
+      <!-- BODY -->
+      <div class="modal__body">
+        <div class="form-section">
+          <label class="filter__label">Имя</label>
+          <input class="filter__input" type="text" name="name" placeholder="Введите имя" required>
+        </div>
+
+        <div class="form-section">
+          <label class="filter__label">Фамилия</label>
+          <input class="filter__input" type="text" name="surname" placeholder="Введите фамилию" required>
+        </div>
+
+        <div class="form-section">
+          <label class="filter__label">Почта</label>
+          <input class="filter__input" type="email" name="email" placeholder="Введите почту" required>
+        </div>
+
+
+
+        <div class="filter filter--dropdown">
+          <label class="filter__label">Должность</label>
+
+          <div class="dropdown dropdown--long dropdown--post">
+            <div class="dropdown__trigger">Выберите должность</div>
+
+            <div class="dropdown__menu">
+              <input class="dropdown__search" type="text" placeholder="Поиск должности">
+
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <label class="filter__label">Контактный телефон</label>
+          <input class="filter__input" type="text" name="phone" placeholder="+7 ___ ___ __ __">
+        </div>
+
+        <!-- Права доступа -->
+        <div class="form-section">
+          <div class="filter filter--dropdown">
+            <label class="filter__label">Права доступа</label>
+
+            <div class="dropdown dropdown--long dropdown--rights">
+              <div class="dropdown__trigger">Выберите права</div>
+
+              <div class="dropdown__menu">
+                <input class="dropdown__search" type="text" placeholder="Поиск прав">
+
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <label class="filter__label">Комментарий</label>
+          <textarea class="filter__input" name="comment" placeholder="Комментарий"></textarea>
+        </div>
+
+        <!-- Кнопка изменения пароля -->
+        <div class="form-section">
+          <button type="button" class="btn btn--primary btn-link" onclick="togglePasswordForm()">Изменить
+            пароль</button>
+        </div>
+
+        <!-- Форма пароля -->
+        <div id="password-form" style="display:none;">
+          <div class="user-password-card">
+            <div class="form-section">
+              <label class="filter__label">Пароль</label>
+              <div class="password-field">
+                <input class="filter__input" type="password" name="password" id="password">
+                <span class="password-toggle" onclick="togglePassword()">👁</span>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <label class="filter__label">Повторить пароль</label>
+              <div class="password-field">
+                <input class="filter__input" type="password" name="password_repeat" id="password-repeat">
+                <span class="password-toggle" onclick="togglePasswordRepeat()">👁</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="modal__footer">
+        <button type="submit" class="btn btn--primary">Сохранить</button>
+        <button type="button" class="btn" onclick="closeUserModal()">Отмена</button>
+      </div>
+    </form>
+
+  </div>
+  <div class="theme-toggle" id="themeToggle" title="Переключить тему">🌙</div>
+
+  <script src="js/user.js" defer></script>
+  <div class="fixed-notice">
+    <span>ℹ️</span>
+    Добавление реквизитов контрагента осуществляется с согласия указанного лица/организации.
+    Все данные хранятся в соответствии с законодательством.
+    </span>
+  </div>
+</body>
+<script src="js/theme.js" defer></script>
+
+</html>

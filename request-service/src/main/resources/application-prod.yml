@@ -1,0 +1,87 @@
+spring:
+  application:
+    name: request-service
+  config:
+    activate:
+      on-profile: prod
+
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 5MB
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/TrueMaster
+    username: postgres
+    password: 1q2q3q4q5q6q
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+
+
+  kafka:
+    bootstrap-servers: kafka1:9092,kafka2:9092,kafka3:9092
+    consumer:
+      group-id: kafka-demo-group
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      key-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      properties:
+        spring.json.trusted.packages: okli.request-service.*
+        spring.deserializer.key.delegate.class: org.apache.kafka.common.serialization.StringDeserializer
+        spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JsonDeserializer
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      properties:
+        spring.json.add.type.headers: true
+
+  logging:
+    level:
+      com.example.kafka: DEBUG
+      org.apache.kafka: INFO
+      org.springframework.kafka: INFO
+
+  app:
+    kafka:
+      topics:
+        user-events: user-events        # Топик для пользовательских событий
+        order-events: order-events      # Топик для событий заказов
+        warehouse-events: warehouse-events
+        dead-letter-queue: dlq-topic    # Топик для "мертвых" сообщений
+      retry:
+        max-attempts: 3                 # Максимальное число попыток
+        backoff-delay: 1000             # Начальная задержка (мс)
+        multiplier: 2.0                 # Множитель задержки
+        max-delay: 10000
+
+draft:
+  cleanup:
+    delay-ms: 600000
+    ttl-minutes: 30
+
+user-service:
+  service:
+    url: http://localhost:8081
+
+warehouse-service:
+  service:
+    url: http://localhost:8082
+
+minio:
+  url: http://minio:9000
+  access-key: admin
+  secret-key: password
+  bucket: orders
+
+app:
+  kafka:
+    topics:
+      product-stock-updates: product-stock-updates
+
+auth:
+  token:
+    jwtSecret: 367639123SD42264529ASDA576D5XZZX777217A25432A462D
+    lifetime: 3600000

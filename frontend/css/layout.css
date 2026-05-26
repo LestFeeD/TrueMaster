@@ -1,0 +1,187 @@
+.header {
+  background: rgba(33, 34, 45, 1);
+  color: white;
+
+  padding: 15px 20px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  border-bottom: 1px solid #2a2b38;
+
+    position: relative;
+  z-index: 10;
+}
+
+.header__logo{
+  font-size:20px;
+  font-weight:700;
+  letter-spacing:0.5px;
+}
+
+.logo-true{
+  color:#3B82F6;   /* синий */
+}
+
+.logo-master{
+  color:#ffffff;   /* белый */
+}
+
+.header__logo{
+display:block;
+}
+
+.sidebar {
+
+  width: 220px;
+  height: calc(110vh - 60px);
+
+  background: rgba(33, 34, 45, 1);
+
+  position: fixed;
+  left: 0;
+  top: 50px;   /* высота header */
+
+}
+
+.content {
+  margin-left: 220px;
+  padding: 20px;
+}
+
+.requests {
+  padding: 20px;
+}
+
+.requests__filters {
+  margin-bottom: 10px;
+}
+
+
+.requests__toolbar {
+  display: flex;
+  justify-content: space-between;
+  margin: 10px 0;
+}
+
+.requests__table {
+  width: 100%;      /* занять всю ширину */
+}
+
+
+/* контейнер */
+.dashboard__visits {
+  padding: 20px;
+}
+
+/* Supplier */
+
+.supplies-filters{
+margin-bottom:20px;
+}
+
+.supplies-filters__row{
+display:flex;
+gap:14px;
+align-items:flex-end;
+flex-wrap:wrap;
+}
+
+.supplies-filter{
+display:flex;
+flex-direction:column;
+min-width:200px;
+}
+
+/* блок поставщика */
+
+.supplies-supplier{
+display:flex;
+gap:6px;
+align-items:center;
+}
+
+.supplies-supplier .combobox{
+flex:1;
+}
+
+.supplies-supplier__search{
+background:#2a2b38;
+border:1px solid #2a2b38;
+color:#E5E7EB;
+padding:7px 10px;
+border-radius:6px;
+cursor:pointer;
+}
+
+.supplies-actions{
+margin-bottom:15px;
+}
+
+
+/* Для валдиации */
+
+/* Красная рамка для ошибочного поля */
+.filter__input.error-input,
+.filter__input.error {
+    border-color: #e74c3c !important;
+}
+
+/* Сообщение об ошибке */
+.error-message {
+    display: block;
+    min-height: 20px;      /* резервируем высоту */
+    font-size: 12px;
+    color: #e74c3c;
+    margin-top: 4px;
+    /* при скрытом состоянии текст пуст, но блок занимает место */
+}
+
+/* Стили для секций с ошибкой */
+.form-section.has-error .filter__input {
+    border-color: #e74c3c;
+}
+
+.dropdown__trigger.error {
+    border-color: #e74c3c;
+}
+
+.error-input {
+    border-color: #e74c3c !important;
+}
+
+.combobox .error-message {
+    position: absolute;
+    bottom: -20px;
+    left: 0;
+    white-space: nowrap;
+}
+
+.filters__row .filter {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end; /* прижимает содержимое к низу */
+    
+}
+.filters__row .dropdown {
+    margin-bottom: 0;
+}
+/* Если нужно, задаём одинаковую высоту триггера */
+.filters__row .dropdown__trigger {
+    line-height: 1.2;
+}
+
+.filters__row .filter .error-message {
+    position: absolute;
+    bottom: -20px;
+    left: 0;
+    white-space: nowrap;
+    z-index: 1;
+}
+
+.payment-methods.error-input {
+    border: 1px solid #e74c3c;
+    padding: 5px;
+    border-radius: 4px;
+}

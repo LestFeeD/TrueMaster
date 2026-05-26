@@ -1,0 +1,11 @@
+services:
+  request-service:
+    image: request-service:latest
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: kafka1:9092,kafka2:9092,kafka3:9092
+    networks:
+      - kafka-network
+
+networks:
+  kafka-network:
+    external: true

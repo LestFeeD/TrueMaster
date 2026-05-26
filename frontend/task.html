@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tasks html</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/module.css">
+  <link rel="stylesheet" href="css/state.css">
+  <link rel="stylesheet" href="css/moduleForm/formOrder.css">
+
+</head>
+
+<body>
+  <header class="header">
+    <div class="header__logo">
+      <span class="logo-true">True</span><span class="logo-master">Master</span>
+    </div>
+    <div class="header__user"></div>
+  </header>
+
+  <aside class="sidebar">
+    <nav class="menu">
+      <ul class="menu__list">
+        <li class="menu__item"><a href="main.html">Заявки</a></li>
+        <li class="menu__item"><a href="task.html">Задачи</a></li>
+        <li class="menu__item"><a href="supplies.html">Поставки</a></li>
+        <li class="menu__item"><a href="payment.html">Платежи</a></li>
+        <li class="menu__item"><a href="mainInf.html">Статистика</a></li>
+        <li class="menu__item"><a href="user.html">Пользователи</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <main class="content">
+
+    <section class="tasks">
+
+      <div class="tasks__filters">
+
+        <div class="filters__row">
+
+          <!-- Имя задачи -->
+          <div class="filter">
+            <label class="filter__label">Задача</label>
+            <input class="filter__input" type="text" placeholder="Введите название">
+          </div>
+
+          <!-- Статус -->
+          <div class="filter filter--dropdown">
+            <label class="filter__label">Статус</label>
+            <div class="dropdown dropdown--long">
+              <div class="dropdown__trigger">Выберите статус</div>
+              <div class="dropdown__menu" id="status-dropdown-menu">
+                <input class="dropdown__search" type="text" placeholder="Поиск статуса">
+
+              </div>
+            </div>
+          </div>
+
+          <!-- Приоритет -->
+          <div class="filter filter--dropdown">
+            <label class="filter__label">Приоритет</label>
+
+            <div class="dropdown dropdown--long">
+              <div class="dropdown__trigger">Выберите приоритет</div>
+
+              <div class="dropdown__menu" id="priority-dropdown-menu">
+
+
+
+              </div>
+            </div>
+          </div>
+
+          <!-- Мастер -->
+          <div class="filter filter--dropdown">
+            <label class="filter__label">Сотрудник</label>
+
+            <div class="dropdown dropdown--long">
+              <div class="dropdown__trigger">Выберите сотрудника</div>
+
+              <div class="dropdown__menu" id="master-dropdown-menu">
+
+                <input class="dropdown__search" type="text" placeholder="Поиск сотрудника">
+
+
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="tasks__toolbar">
+
+        <button class="btn btn--primary" id="open-create-task">
+          + Новая задача
+        </button>
+
+      </div>
+
+      <div class="tasks__stats">
+
+        <div class="stat-card">
+
+        </div>
+
+        <div class="stat-card">
+
+        </div>
+
+        <div class="stat-card">
+
+        </div>
+
+      </div>
+
+      <div class="tasks__table">
+
+        <table class="table">
+
+          <thead class="table__head">
+
+            <tr>
+
+              <th></th>
+
+              <th>№</th>
+              <th>Статус</th>
+              <th>Создан</th>
+              <th>Наименование</th>
+              <th>Приоритет</th>
+              <th>Участники</th>
+              <th>Заказ</th>
+
+            </tr>
+
+          </thead>
+
+          <tbody class="table__body">
+
+            <tr class="table__row">
+
+
+
+            </tr>
+
+          </tbody>
+
+        </table>
+        <div class="pagination-container"></div>
+
+      </div>
+    </section>
+    <div class="order-form">
+      <div class="modal-order" id="create-task">
+        <div class="modal-order__overlay"></div>
+        <div class="modal-order__content">
+          <div class="modal__header">
+            <h2 class="modal__title" id="taskModalTitle">Создание задачи</h2>
+            <button class="modal__close">✕</button>
+          </div>
+          <div class="modal__body">
+            <div class="form-section">
+              <label class="filter__label">Наименование задачи</label>
+              <input class="filter__input" id="taskName" placeholder="Введите название задачи" maxlength="130">
+            </div>
+            <div class="task-row">
+              <div class="form-section">
+                <label class="filter__label">Статус</label>
+                <select class="filter__input" id="taskStatus"></select>
+              </div>
+              <div class="form-section">
+                <label class="filter__label">Приоритет</label>
+                <div class="combobox" id="priorityCombobox">
+                  <input class="filter__input combobox__input" id="taskPriority" placeholder="Выберите приоритет"
+                    readonly>
+                  <div class="combobox__list" id="priorityList"></div>
+                </div>
+              </div>
+              <div class="form-section">
+                <label class="filter__label">Крайний срок</label>
+                <input type="date" class="filter__input" id="taskDate">
+              </div>
+            </div>
+            <!-- Ответственный -->
+            <div class="form-section">
+              <div class="filter filter--dropdown">
+                <label class="filter__label">Ответственный</label>
+                <div class="dropdown dropdown--long single-select" id="responsibleDropdown">
+                  <div class="dropdown__trigger">Выберите сотрудника</div>
+                  <div class="dropdown__menu" id="responsibleMenu"></div>
+                </div>
+              </div>
+            </div>
+            <!-- Блок заказа (скрыт по умолчанию) -->
+            <div class="task-order-block" id="orderBlock" style="display: none;">
+              <div class="form-section__title">Заказ</div>
+              <div class="task-order-info">
+                <span class="task-order-number" id="orderNumber"></span>
+                <span class="task-order-date" id="orderDate"></span>
+              </div>
+            </div>
+            <!-- Участники -->
+            <div class="form-section">
+              <div class="filter filter--dropdown">
+                <label class="filter__label">Участники</label>
+                <div class="dropdown dropdown--long" id="participantsDropdown">
+                  <div class="dropdown__trigger">Выберите участников</div>
+                  <div class="dropdown__menu" id="participantsMenu"></div>
+                </div>
+              </div>
+            </div>
+            <!-- Комментарий -->
+            <div class="form-section">
+              <label class="filter__label">Комментарий</label>
+              <textarea class="filter__input" id="taskComment" rows="4" maxlength="600"
+                placeholder="Введите комментарий"></textarea>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn--primary" id="saveTaskBtn">Сохранить</button>
+              <button class="btn" id="cancelTaskBtn">Отмена</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fixed-notice">
+      <span>ℹ️</span>
+      Добавление реквизитов контрагента осуществляется с согласия указанного лица/организации.
+      Все данные хранятся в соответствии с законодательством.
+      </span>
+    </div>
+    <div class="theme-toggle" id="themeToggle" title="Переключить тему">🌙</div>
+
+  </main>
+
+  <script src="js/task.js" defer></script>
+  <script src="js/theme.js" defer></script>
+
+</body>
+
+</html>

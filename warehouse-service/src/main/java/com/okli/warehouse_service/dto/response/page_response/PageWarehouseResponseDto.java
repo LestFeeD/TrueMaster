@@ -1,0 +1,14 @@
+package com.okli.warehouse_service.dto.response.page_response;
+
+import com.okli.warehouse_service.dto.response.WarehouseResponseDto;
+
+import java.util.List;
+
+public record PageWarehouseResponseDto(
+        List<WarehouseResponseDto> warehouseResponseDtos,
+        int pageNumber,
+        int elementToPage,
+        int countPage,
+        long countElements
+) {
+}

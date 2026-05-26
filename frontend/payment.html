@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Платежи</title>
+
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/module.css">
+    <link rel="stylesheet" href="css/state.css">
+    <link rel="stylesheet" href="css/moduleForm/formOrder.css">
+
+</head>
+
+<body class="crm">
+
+    <header class="header">
+        <div class="header__logo">
+            <span class="logo-true">True</span><span class="logo-master">Master</span>
+        </div>
+        <div class="header__user"></div>
+    </header>
+
+    <aside class="sidebar">
+        <nav class="menu">
+            <ul class="menu__list">
+                <li class="menu__item"><a href="main.html">Заявки</a></li>
+                <li class="menu__item"><a href="task.html">Задачи</a></li>
+                <li class="menu__item"><a href="supplies.html">Поставки</a></li>
+                <li class="menu__item"><a href="payment.html">Платежи</a></li>
+                <li class="menu__item"><a href="mainInf.html">Статистика</a></li>
+                <li class="menu__item"><a href="user.html">Пользователи</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="content payments">
+
+        <h1 class="page-title">Платежи</h1>
+
+        <!-- ===== ФИЛЬТРЫ ===== -->
+
+        <div class="payments-filters">
+
+            <div class="payments-filters__row">
+
+                <!-- ЛЕВАЯ ЧАСТЬ -->
+                <div class="payments-filters__left">
+
+                    <!-- Тип платежа -->
+                    <div class="filter filter--dropdown">
+                        <label class="filter__label">Тип платежа</label>
+                        <div class="dropdown">
+                            <div class="dropdown__trigger">Выберите тип платежа</div>
+                            <div class="dropdown__menu">
+                                <input class="dropdown__search" type="text" placeholder="Поиск типа платежа">
+
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                </div>
+
+
+                <!-- ПРАВАЯ ЧАСТЬ -->
+                <div class="payments-filters__right">
+
+                    <!-- Быстрый период -->
+                    <div class="payments-period">
+
+                        <button class="payments-period__btn">Сегодня</button>
+                        <button class="payments-period__btn">Вчера</button>
+                        <button class="payments-period__btn">Неделя</button>
+
+                    </div>
+
+                    <!-- Даты -->
+                    <div class="payments-filter">
+                        <label class="filter__label">С даты</label>
+                        <input type="date" class="filter__input" id="paymentDateFrom">
+                    </div>
+                    <div class="payments-filter">
+                        <label class="filter__label">По дату</label>
+                        <input type="date" class="filter__input" id="paymentDateTo">
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+
+        <!-- ===== КАРТОЧКИ СТАТИСТИКИ ===== -->
+
+        <div class="payments-stats">
+
+            <div class="payments-card">
+                <div class="payments-card__top">
+                    <span>Общая выручка</span>
+                </div>
+                <div class="payments-card__value"></div>
+            </div>
+
+            <div class="payments-card">
+                <div class="payments-card__top">
+                    <span>Наличные</span>
+                </div>
+                <div class="payments-card__value"></div>
+            </div>
+
+            <div class="payments-card">
+                <div class="payments-card__top">
+                    <span>Карта</span>
+                </div>
+                <div class="payments-card__value"></div>
+            </div>
+
+            <div class="payments-card">
+                <div class="payments-card__top">
+                    <span>Сумма заказов</span>
+                </div>
+                <div class="payments-card__value"></div>
+            </div>
+
+            <div class="payments-card" hidden>
+                <div class="payments-card__top">
+                    <span>Затраты на поставки</span>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ===== ТАБЛИЦА ПЛАТЕЖЕЙ ===== -->
+
+        <div class="userstable">
+
+            <table class="table">
+
+                <thead class="tablehead">
+                    <tr>
+                        <th></th>
+                        <th>Дата платежа</th>
+                        <th>Сумма</th>
+                        <th>Способ</th>
+                        <th>Основание</th>
+                        <th>Контрагент</th>
+                        <th>Комментарий</th>
+                    </tr>
+                </thead>
+
+                <tbody class="tablebody">
+
+                    <tr class="tablerow">
+
+                        <td class="tableactions">
+                            <div class="actions">
+                                <div class="actions__trigger">☰</div>
+                                <div class="actions__menu">
+                                    <div class="actions__item">Печать</div>
+                                </div>
+                            </div>
+                        </td>
+
+                        <td>08.03.2026</td>
+                        <td>5 000 ₽</td>
+                        <td>Наличные</td>
+                        <td>Заказ №102</td>
+                        <td>ИП Петров</td>
+                        <td>Иван</td>
+                        <td>Оплата ремонта</td>
+
+                    </tr>
+
+                    <tr class="tablerow">
+
+                        <td class="tableactions">
+                            <div class="actions">
+                                <div class="actions__trigger">☰</div>
+                            </div>
+                        </td>
+
+                        <td>08.03.2026</td>
+                        <td>3 000 ₽</td>
+                        <td>Карта</td>
+                        <td>Заказ №101</td>
+                        <td>ООО ТехСервис</td>
+                        <td>Алексей</td>
+                        <td></td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+            <div class="pagination-container"></div>
+            <div class="theme-toggle" id="themeToggle" title="Переключить тему">🌙</div>
+
+        </div>
+        <div class="fixed-notice">
+            <span>ℹ️</span>
+            Добавление реквизитов контрагента осуществляется с согласия указанного лица/организации.
+            Все данные хранятся в соответствии с законодательством.
+            </span>
+        </div>
+        <script src="js/payment.js" defer></script>
+        <script src="js/theme.js" defer></script>
+
+    </main>
+
+</body>
+
+</html>

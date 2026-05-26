@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>CRM Система</title>
+
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/module.css">
+    <link rel="stylesheet" href="css/state.css">
+    <link rel="stylesheet" href="css/moduleForm/formOrder.css">
+
+    <style>
+        /* скрыта по умолчанию */
+        .modal {
+            display: none;
+        }
+
+        .modal--active {
+            display: block;
+        }
+
+        .open-order-btn {
+            margin: 40px;
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+    </style>
+
+</head>
+
+<body>
+
+
+    <button class="open-order-btn" id="openOrder">
+        Открыть заказ
+    </button>
+
+    <div class="modal" id="orderViewModal">
+
+        <div class="modal__overlay"></div>
+
+        <div class="modal__content">
+
+            <!-- Шапка -->
+            <div class="modal__header">
+                <div class="modal__title">
+                    Заказ №12345
+                </div>
+
+
+            </div>
+
+
+            <!-- Вкладки -->
+            <div class="modal-tabs">
+                <div class="modal__tabs-content-wrapper">
+
+                    <div class="modal-tabs__nav">
+                        <button class="modal-tabs__tab modal-tabs__tab--active">Заказ</button>
+                        <button class="modal-tabs__tab">Платежи</button>
+                        <button class="modal-tabs__tab">История</button>
+                        <button class="modal-tabs__tab">Задачи</button>
+                    </div>
+
+                    <div class="modal-tabs__actions">
+                        <button class="btn btn--small">Редактировать заказ</button>
+                        <button class="btn btn--small">Печать документа</button>
+                    </div>
+
+                    <div class="modal__body">
+
+                        <!-- ====== ОСНОВНОЙ КОНТЕНТ ЗАКАЗА ====== -->
+                        <div class="modal-tab" id="order-tab">
+
+                            <div class="order-view-grid">
+
+                                <!-- Карточка информации -->
+                                <div class="order-card">
+
+                                    <div class="order-card__title">
+                                        Информация о заказе
+
+                                    </div>
+
+                                    <div class="order-card__row">
+                                        <span>Номер заказа</span>
+                                        <span>12345</span>
+                                    </div>
+
+                                    <div class="order-card__row">
+                                        <span>Дата и время приемки</span>
+                                        <span>12.03.2026 14:30</span>
+                                    </div>
+
+                                    <div class="order-card__row">
+                                        <span>Статус</span>
+                                        <span>В работе</span>
+                                    </div>
+
+                                    <div class="order-card__row">
+                                        <span>Вид заказа</span>
+                                        <span>Ремонт</span>
+                                    </div>
+
+                                    <div class="order-card__row">
+                                        <span>Отметки</span>
+                                        <span>-</span>
+                                    </div>
+
+
+                                    <div class="order-card__row order-card__row--column">
+                                        <span class="order-card__label">Описание заказа</span>
+                                        <div class="order-card__text">
+                                            Не включается. Клиент сообщил что телефон упал и после этого перестал
+                                            реагировать на
+                                            кнопку питания...
+                                        </div>
+                                    </div>
+
+                                    <div class="order-card__row order-card__row--column">
+                                        <span class="order-card__label">Причина заказа</span>
+                                        <div class="order-card__text">
+                                            Диагностика
+                                        </div>
+                                    </div>
+
+                                    <div class="order-card__row order-card__row--column">
+                                        <span class="order-card__label">Состояние изделия</span>
+                                        <div class="order-card__text">
+                                            Б/у
+                                        </div>
+                                    </div>
+
+                                </div>
+
+
+                                <!-- Карточка заказчика -->
+                                <div class="order-card order-card--client">
+
+                                    <div class="order-card__title">
+                                        Заказчик
+                                    </div>
+
+                                    <div class="order-card__row">
+                                        <span>Клиент</span>
+                                        <span>Иван Иванов</span>
+                                    </div>
+
+                                    <div class="order-card__row">
+                                        <span>Телефон</span>
+                                        <span>+7 900 000 00 00</span>
+                                    </div>
+
+
+                                    <div class="order-card__title order-card__title--small">
+                                        Предмет заказа
+                                    </div>
+
+                                    <div class="order-card__row">
+                                        <span>Модель</span>
+                                        <span>iPhone 13</span>
+                                    </div>
+
+
+                                    <div class="order-card__title order-card__title--small">
+                                        Сотрудники
+                                    </div>
+
+                                    <div class="order-card__row">
+                                        <span>Мастер</span>
+                                        <span>Скебоб</span>
+                                    </div>
+
+                                    <div class="order-card__row">
+                                        <span>Менеджер</span>
+                                        <span>Скебоб</span>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="modal-tab" id="payments-tab">
+                        <div class="content-wrapper">
+
+                            <div class="payments-card">
+                                <button class="btn btn--small btn--primary">Добавить платёж</button>
+
+                                <div class="wm-table-wrapper">
+                                    <table class="table">
+                                        <thead>
+                                            <tr>
+                                                <th></th>
+                                                <th>Дата и время</th>
+                                                <th>Способ оплаты</th>
+                                                <th>Тип</th>
+                                                <th>Комментарий</th>
+                                                <th>Сумма</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>
+                                                    <button class="btn btn--small">✎</button>
+                                                    <button class="btn btn--small">✕</button>
+                                                </td>
+                                                <td>09.03.2026 15:20</td>
+                                                <td>Наличные</td>
+                                                <td>Оплата</td>
+                                                <td>Оплата по счету</td>
+                                                <td>5 000</td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <button class="btn btn--small">✎</button>
+                                                    <button class="btn btn--small">✕</button>
+                                                </td>
+                                                <td>10.03.2026 11:10</td>
+                                                <td>Безналичные</td>
+                                                <td>Аванс</td>
+                                                <td>Предоплата</td>
+                                                <td>10 000</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <div class="payments-summary">
+                                    <div>Внесено: <span>15 000 ₽</span></div>
+                                    <div>Сумма оплаты: <span>50 000 ₽</span></div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- ======= Вкладка История ======= -->
+                    <div class="modal-tab" id="history-tab">
+                        <div class="content-wrapper">
+
+                            <div class="work-material-card history-card">
+
+                                <div class="wm-card-header">
+                                    <h3>История</h3>
+                                </div>
+
+                                <div class="wm-table-wrapper">
+                                    <table class="table">
+                                        <thead>
+                                            <tr>
+                                                <th>Дата и время</th>
+                                                <th>Сотрудник</th>
+                                                <th>Действие</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>09.03.2026 15:20</td>
+                                                <td>Иван Петров</td>
+                                                <td>Создание заказа. Клиент добавил подробное описание: телефон упал,
+                                                    перестал
+                                                    включаться и
+                                                    требуется полная диагностика.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>10.03.2026 11:10</td>
+                                                <td>Мария Иванова</td>
+                                                <td>Изменение статуса заказа с "Новая" на "В работе". Добавлены работы:
+                                                    замена
+                                                    дисплея, проверка
+                                                    батареи.</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ======= Вкладка Задачи ======= -->
+                    <div class="modal-tab" id="tasks-tab">
+                        <div class="content-wrapper">
+
+                            <div class="work-material-card tasks-card">
+
+                                <div class="wm-card-header">
+                                    <h3>Задачи</h3>
+                                </div>
+
+                                <div class="tasks__table">
+                                    <table class="table">
+
+                                        <thead class="table__head">
+                                            <tr>
+                                                <th></th>
+                                                <th>№</th>
+                                                <th>Статус</th>
+                                                <th>Создан</th>
+                                                <th>Наименование</th>
+                                                <th>Приоритет</th>
+                                                <th>Участники</th>
+                                            </tr>
+                                        </thead>
+
+                                        <tbody class="table__body">
+                                            <tr class="table__row">
+                                                <td class="table__actions">
+                                                    <div class="actions">
+                                                        <div class="actions__trigger">⋮</div>
+                                                        <div class="actions__menu">
+                                                            <div class="actions__item">Редактировать</div>
+                                                            <div class="actions__item">История</div>
+                                                            <div class="actions__item">Удалить</div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>2001</td>
+                                                <td><span class="status status--work">В работе</span></td>
+                                                <td>09.03.2026</td>
+                                                <td>Замена дисплея</td>
+                                                <td>Средний</td>
+                                                <td>Иван Петров, Мария Иванова</td>
+                                            </tr>
+
+                                            <tr class="table__row">
+                                                <td class="table__actions">
+                                                    <div class="actions">
+                                                        <div class="actions__trigger">⋮</div>
+                                                        <div class="actions__menu">
+                                                            <div class="actions__item">Редактировать</div>
+                                                            <div class="actions__item">История</div>
+                                                            <div class="actions__item">Удалить</div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>2002</td>
+                                                <td><span class="status status--new">Новая</span></td>
+                                                <td>10.03.2026</td>
+                                                <td>Проверка батареи</td>
+                                                <td>Высокий</td>
+                                                <td>Алексей Смирнов</td>
+                                            </tr>
+
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+
+                <div class="content-wrapper">
+
+                    <!-- ====== ИТОГИ ====== -->
+
+                    <div class="order-summary">
+
+                        <div class="order-summary-card">
+
+                            <div class="order-summary-card__top">
+                                <span>Итого к заказу</span>
+                                <span>₽</span>
+                            </div>
+
+                            <div class="order-summary-card__value">
+                                50 000
+                            </div>
+
+                        </div>
+
+
+                        <div class="order-summary-card">
+
+                            <div class="order-summary-card__top">
+                                <span>Оплачено</span>
+                                <span>₽</span>
+                            </div>
+
+                            <div class="order-summary-card__value">
+                                20 000
+                            </div>
+
+                        </div>
+
+
+                        <div class="order-summary-card">
+
+                            <div class="order-summary-card__top">
+                                <span>Валовая прибыль</span>
+                                <span>₽</span>
+                            </div>
+
+                            <div class="order-summary-card__value">
+                                15 000
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ====== ВЫПОЛНЕННЫЕ РАБОТЫ ====== -->
+
+                    <div class="work-material-card">
+
+                        <div class="wm-card-header">
+                            <h3>Выполненные работы</h3>
+                        </div>
+
+                        <div class="wm-table-wrapper">
+
+                            <table class="table">
+
+                                <thead>
+                                    <tr>
+                                        <th>№</th>
+                                        <th>Наименование</th>
+                                        <th>Кол-во</th>
+                                        <th>Цена</th>
+                                        <th>Скидка</th>
+                                        <th>Мастер</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>Замена дисплея</td>
+                                        <td>1</td>
+                                        <td>5000</td>
+                                        <td>0</td>
+                                        <td>Скебоб</td>
+                                    </tr>
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                        <div class="materials-summary">
+                            <span>Итого:</span>
+                            <span class="materials-total">5000 ₽</span>
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- ====== МАТЕРИАЛЫ ====== -->
+
+                    <div class="work-material-card">
+
+                        <div class="wm-card-header">
+                            <h3>Используемые товары и материалы</h3>
+                        </div>
+
+                        <div class="wm-table-wrapper">
+
+                            <table class="table">
+
+                                <thead>
+                                    <tr>
+                                        <th>№</th>
+                                        <th>Наименование</th>
+                                        <th>Количество</th>
+                                        <th>Цена</th>
+                                        <th>Скидка</th>
+                                        <th>Сумма</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>Дисплей</td>
+                                        <td>1</td>
+                                        <td>3000</td>
+                                        <td>0</td>
+                                        <td>3000</td>
+                                    </tr>
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                        <div class="materials-summary">
+                            <span>Итого:</span>
+                            <span class="materials-total">3000 ₽</span>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+    <script>
+        const tabsNav = document.querySelectorAll('.modal-tabs__tab');
+        const tabsContent = document.querySelectorAll('.modal-tab');
+
+        tabsNav.forEach((tab, index) => {
+            tab.addEventListener('click', () => {
+                // Снимаем активность со всех вкладок
+                tabsNav.forEach(t => t.classList.remove('modal-tabs__tab--active'));
+                tabsContent.forEach(c => c.style.display = 'none');
+
+                // Активная вкладка
+                tab.classList.add('modal-tabs__tab--active');
+                if (tabsContent[index]) tabsContent[index].style.display = 'block';
+            });
+        });
+
+        // Показываем первую вкладку
+        tabsContent.forEach(c => c.style.display = 'none');
+        if (tabsContent[0]) tabsContent[0].style.display = 'block';
+    </script>
+
+    <script>
+        const openBtn = document.getElementById("openOrder");
+        const modal = document.getElementById("orderViewModal");
+        const overlay = modal.querySelector(".modal__overlay");
+        const closeBtn = modal.querySelector(".modal__close"); // так ищем крестик внутри модалки
+
+        openBtn.onclick = () => {
+            modal.classList.add("modal--active");
+        };
+
+        closeBtn.onclick = () => {
+            modal.classList.remove("modal--active");
+        };
+
+        overlay.onclick = () => {
+            modal.classList.remove("modal--active");
+        };
+    </script>
+</body>
+
+</html>
